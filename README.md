@@ -22,7 +22,6 @@ when configured.
 | Certificate form | Verified end to end | completion certificate -> week/period -> published rules + no-records notice |
 | Cancel / escalation / invalid input | Verified end to end | E2E script PASS |
 | Docker Compose | Built and run | Gateway + Rasa + actions healthy; Rasa trained inside the stack |
-| Admin dashboard + review | Implemented and unit tested | stats, unanswered, feedback review, FAQ list/delete, upload/reindex, health/config |
 
 ## Not verified / blocked
 
@@ -69,7 +68,6 @@ docker compose up --build
 ```
 
 - Demo: <http://localhost:8000/demo>
-- Dashboard: <http://localhost:8000/admin/dashboard>
 - Health: <http://localhost:8000/health>
 - Rasa API is bound to `127.0.0.1:5005` only.
 
@@ -137,7 +135,6 @@ See `.env.example` for every variable. Key points:
 | POST | `/admin/unanswered/<id>/promote` | `X-Admin-Token` | promote to curated FAQ |
 | POST | `/internal/rag` | `X-Internal-Token` | gateway-only RAG for the action server |
 | POST | `/internal/answer` | `X-Internal-Token` | gateway-only RAG alias |
-| GET | `/admin/dashboard` | UI token | dashboard |
 
 Full schemas: [`API_DOCUMENTATION.md`](API_DOCUMENTATION.md).
 
