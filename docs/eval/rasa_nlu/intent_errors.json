@@ -1,0 +1,114 @@
+[
+  {
+    "text": "morning, hope you are well",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.8964133262634277
+    }
+  },
+  {
+    "text": "catch you later",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.3241177499294281
+    }
+  },
+  {
+    "text": "am I chatting with a machine",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "inform_deliverable",
+      "confidence": 0.25582343339920044
+    }
+  },
+  {
+    "text": "which portal page takes the submission",
+    "intent": "task_submission",
+    "intent_prediction": {
+      "name": "tech_issue",
+      "confidence": 0.8801741600036621
+    }
+  },
+  {
+    "text": "by when must I submit this week",
+    "intent": "task_deadline",
+    "intent_prediction": {
+      "name": "task_submission",
+      "confidence": 0.27498510479927063
+    }
+  },
+  {
+    "text": "what should the deliverable contain",
+    "intent": "task_guidelines",
+    "intent_prediction": {
+      "name": "submission_format",
+      "confidence": 0.5047404766082764
+    }
+  },
+  {
+    "text": "how can I obtain my completion certificate",
+    "intent": "certificate_request",
+    "intent_prediction": {
+      "name": "inform_certificate",
+      "confidence": 0.6653255224227905
+    }
+  },
+  {
+    "text": "where is my certificate in the process",
+    "intent": "certificate_query",
+    "intent_prediction": {
+      "name": "certificate_request",
+      "confidence": 0.642632246017456
+    }
+  },
+  {
+    "text": "how will my task be evaluated",
+    "intent": "grading_criteria",
+    "intent_prediction": {
+      "name": "task_submission",
+      "confidence": 0.21263691782951355
+    }
+  },
+  {
+    "text": "internship kitne time ki hai",
+    "intent": "internship_duration",
+    "intent_prediction": {
+      "name": "working_hours",
+      "confidence": 0.574971079826355
+    }
+  },
+  {
+    "text": "explain the first week steps",
+    "intent": "onboarding_process",
+    "intent_prediction": {
+      "name": "task_guidelines",
+      "confidence": 0.6352260112762451
+    }
+  },
+  {
+    "text": "do you want a zip or a pdf",
+    "intent": "submission_format",
+    "intent_prediction": {
+      "name": "inform_deliverable",
+      "confidence": 0.7439008951187134
+    }
+  },
+  {
+    "text": "can I use an AI tool for my task",
+    "intent": "plagiarism_policy",
+    "intent_prediction": {
+      "name": "task_submission_guide",
+      "confidence": 0.49691060185432434
+    }
+  },
+  {
+    "text": "insaan se baat karwao",
+    "intent": "contact_human",
+    "intent_prediction": {
+      "name": "communication_channels",
+      "confidence": 0.5349104404449463
+    }
+  }
+]

@@ -1,0 +1,8 @@
+-r requirements.txt
+
+# Test, lint and tooling (not shipped in the runtime image)
+pytest==9.2.0
+ruff==0.17.6
+locust==2.47.0
+reportlab==5.1.0
+pyyaml==6.0.3  # parses Rasa YAML assets in tests/test_project_assets.py

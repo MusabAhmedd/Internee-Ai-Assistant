@@ -1,0 +1,40 @@
+version: "3.1"
+
+stories:
+# Multi-turn FAQ conversation: greeting, question, follow-up, thanks.
+- story: intern asks about deadlines then about format
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: task_deadline
+    - action: action_rag_lookup
+    - intent: submission_format
+    - action: action_rag_lookup
+    - intent: thank_you
+    - action: utter_thanks
+
+# Certificate conversation: ask the question, then say thanks.
+- story: certificate question and follow up
+  steps:
+    - intent: certificate_request
+    - action: action_rag_lookup
+    - intent: thank_you
+    - action: utter_thanks
+
+# Two-stage fallback: the intern is not understood three times and is escalated.
+- story: fallback escalated to support
+  steps:
+    - intent: nlu_fallback
+    - action: action_handle_fallback
+    - intent: nlu_fallback
+    - action: action_handle_fallback
+    - intent: nlu_fallback
+    - action: action_handle_fallback
+
+# Topic switch: a FAQ question followed by a request for a human.
+- story: ask then escalate
+  steps:
+    - intent: stipend_payment_status
+    - action: action_rag_lookup
+    - intent: contact_human
+    - action: action_escalate

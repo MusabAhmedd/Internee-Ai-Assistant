@@ -1,0 +1,108 @@
+# Internee.pk intern assistant - full stack.
+#
+#   cp .env.example .env      # fill GROQ_API_KEY (or OPENAI_API_KEY) + tokens
+#   docker compose up --build
+#
+# Gateway:  http://localhost:8000/demo        (widget demo)
+#           http://localhost:8000/admin/dashboard
+#           http://localhost:8000/health
+# Rasa API: http://127.0.0.1:5005  (loopback only; do not expose publicly)
+#
+# The Rasa and action-server ports are bound to 127.0.0.1 on purpose. Only the
+# gateway is meant to be reachable from another machine, and it must sit behind a
+# TLS-terminating reverse proxy in production.
+
+services:
+  rasa:
+    build:
+      context: .
+      dockerfile: docker/rasa.Dockerfile
+    container_name: internee-rasa
+    environment:
+      RASA_TRACKER_DB: /app/tracker/tracker.db
+      RASA_EVENT_DB: /app/tracker/events.db
+      ACTION_ENDPOINT_URL: http://rasa-actions:5055/webhook
+    volumes:
+      - ./rasa:/app
+      - rasa_models:/app/models
+      - tracker:/app/tracker
+    ports:
+      # Loopback only: the gateway reaches Rasa over the compose network.
+      - "127.0.0.1:5005:5005"
+    depends_on:
+      rasa-actions:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:5005/version || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 240s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  rasa-actions:
+    build:
+      context: .
+      dockerfile: docker/actions.Dockerfile
+    container_name: internee-rasa-actions
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
+      ESCALATION_CONTACT: ${ESCALATION_CONTACT:-intern support via the portal support ticket form (SAMPLE)}
+    volumes:
+      - ./rasa/actions:/app/actions:ro
+    ports:
+      - "127.0.0.1:5055:5055"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket;socket.create_connection(('localhost',5055),3)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: internee-gateway
+    env_file:
+      - .env
+    environment:
+      RASA_BASE_URL: http://rasa:5005
+      KNOWLEDGE_DIR: /knowledge
+      DATA_DIR: /data
+      INDEX_DIR: /data/index
+      DB_PATH: /data/app.db
+      WIDGET_DIR: /widget
+      PORT: 8000
+    volumes:
+      # Writable so POST /admin/upload can add documents; only the admin token
+      # can call that endpoint, and uploads are extension/size/path validated.
+      - ./knowledge:/knowledge
+      - ./widget:/widget:ro
+      - vectorstore:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      rasa:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/health',timeout=3)\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  # FAISS index, chunk metadata and the SQLite store live here, so an index
+  # rebuild survives container restarts.
+  vectorstore:
+  rasa_models:
+  tracker:

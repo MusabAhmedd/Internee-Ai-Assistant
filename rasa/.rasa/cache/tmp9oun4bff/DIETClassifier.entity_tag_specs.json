@@ -1,0 +1,44 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-certificate_type",
+      "2": "I-certificate_type",
+      "3": "L-certificate_type",
+      "4": "U-certificate_type",
+      "5": "B-deliverable_type",
+      "6": "I-deliverable_type",
+      "7": "L-deliverable_type",
+      "8": "U-deliverable_type",
+      "9": "B-task_name",
+      "10": "I-task_name",
+      "11": "L-task_name",
+      "12": "U-task_name",
+      "13": "B-week",
+      "14": "I-week",
+      "15": "L-week",
+      "16": "U-week",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-certificate_type": 1,
+      "I-certificate_type": 2,
+      "L-certificate_type": 3,
+      "U-certificate_type": 4,
+      "B-deliverable_type": 5,
+      "I-deliverable_type": 6,
+      "L-deliverable_type": 7,
+      "U-deliverable_type": 8,
+      "B-task_name": 9,
+      "I-task_name": 10,
+      "L-task_name": 11,
+      "U-task_name": 12,
+      "B-week": 13,
+      "I-week": 14,
+      "L-week": 15,
+      "U-week": 16,
+      "O": 0
+    },
+    "num_tags": 17
+  }
+]

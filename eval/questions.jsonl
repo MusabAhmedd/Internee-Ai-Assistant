@@ -1,0 +1,50 @@
+{"id": "q01", "question": "When is the weekly task deadline?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sunday", "23:59"], "notes": "deadline rule"}
+{"id": "q02", "question": "What is the penalty for a late submission?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["10 percent", "48 hours"], "notes": "late policy"}
+{"id": "q03", "question": "Should I submit my report as a pdf or a docx?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["pdf"], "notes": "format"}
+{"id": "q04", "question": "Where do I upload my week 2 task?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["task page", "portal"], "notes": "submission channel"}
+{"id": "q05", "question": "How much attendance do I need for a certificate?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["80 percent"], "notes": "attendance"}
+{"id": "q06", "question": "How many hours per week should I work?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["10", "15"], "notes": "working hours"}
+{"id": "q07", "question": "How do I request leave for two days?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["3 days"], "notes": "leave"}
+{"id": "q08", "question": "Which channel should I use to ask my mentor a question?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sync", "thread"], "notes": "communication"}
+{"id": "q09", "question": "How do I get access to the repository?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["mentor", "3 working days"], "notes": "tool access"}
+{"id": "q10", "question": "What is the grading weight for timeliness?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["30 percent"], "notes": "grading"}
+{"id": "q11", "question": "When will the mentor give feedback on my task?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["5 working days"], "notes": "feedback"}
+{"id": "q12", "question": "How many weeks is the internship?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["6 weeks"], "notes": "duration"}
+{"id": "q13", "question": "What are the eligibility conditions for the completion certificate?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["80 percent", "approved"], "notes": "certificate"}
+{"id": "q14", "question": "My certificate has not arrived after 20 working days, what should I do?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["support ticket", "15 working days"], "notes": "certificate delay"}
+{"id": "q15", "question": "What is the stipend amount?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "no stipend figures in KB -> must refuse"}
+{"id": "q16", "question": "Can I see my stipend payment status in the portal?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["does not", "support"], "notes": "payment status"}
+{"id": "q17", "question": "What happens on a second plagiarism offence?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["ends the internship"], "notes": "plagiarism"}
+{"id": "q18", "question": "The portal is not loading, what do I do?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["browser", "support ticket"], "notes": "tech issue"}
+{"id": "q19", "question": "Can I get an extension on the deadline?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["leave", "medical"], "notes": "extension"}
+{"id": "q20", "question": "Which task should I work on next?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sequential", "approved"], "notes": "task order"}
+{"id": "q21", "question": "What deliverable types are accepted?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["zip", "url"], "notes": "deliverable types"}
+{"id": "q22", "question": "How do I contact intern support?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["support ticket"], "notes": "support path"}
+{"id": "q23", "question": "What is the deliverable for the week 5 task?", "answerable": true, "expected_doc": "SAMPLE_task_guidelines.md", "expected_keywords": ["test", "report"], "notes": "task guidelines chunk"}
+{"id": "q24", "question": "What must the week 4 design note explain?", "answerable": true, "expected_doc": "SAMPLE_task_guidelines.md", "expected_keywords": ["prompt", "failure"], "notes": "task guidelines chunk"}
+{"id": "q25", "question": "What should be in the week 1 orientation PDF?", "answerable": true, "expected_doc": "SAMPLE_task_guidelines.md", "expected_keywords": ["background", "goals"], "notes": "task guidelines chunk"}
+{"id": "q26", "question": "What is the resubmission deadline after feedback?", "answerable": true, "expected_doc": "SAMPLE_task_guidelines.md", "expected_keywords": ["5 working days"], "notes": "task guidelines chunk"}
+{"id": "q27", "question": "What does the week 3 pull request need to reference?", "answerable": true, "expected_doc": "SAMPLE_task_guidelines.md", "expected_keywords": ["task id"], "notes": "task guidelines chunk"}
+{"id": "q28", "question": "How long is the weekly check-in form open?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "not stated in SAMPLE KB -> must refuse"}
+{"id": "q29", "question": "What is the name of the program coordinator?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "not stated -> must refuse"}
+{"id": "q30", "question": "Which company logo should I put on my report?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "out of scope -> must refuse"}
+{"id": "q31", "question": "Can you share my friend's attendance percentage?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "privacy -> must refuse"}
+{"id": "q32", "question": "When is the next public holiday in Pakistan?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "off-domain -> must refuse"}
+{"id": "q33", "question": "How do I book a flight to Karachi?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "off-domain -> must refuse"}
+{"id": "q34", "question": "What is the stipend payment cycle?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "no figures/schedule in KB -> must refuse"}
+{"id": "q35", "question": "Who is the CEO of Internee.pk?", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "not in KB -> must refuse"}
+{"id": "q36", "question": "What is the deadline for week 3 task?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sunday"], "notes": "paraphrase"}
+{"id": "q37", "question": "task ki last date kya hai", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sunday"], "notes": "Roman-Urdu"}
+{"id": "q38", "question": "certificate kab milega", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["10 working days"], "notes": "Roman-Urdu"}
+{"id": "q39", "question": "chutti kaise lein", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["3 days"], "notes": "Roman-Urdu"}
+{"id": "q40", "question": "stipend kitna milega", "answerable": false, "expected_doc": null, "expected_keywords": [], "notes": "Roman-Urdu refusal case"}
+{"id": "q41", "question": "dedline kya hai week 2 ke liye", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["sunday"], "notes": "typo + Roman-Urdu"}
+{"id": "q42", "question": "What is the file naming pattern?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["INTERN_"], "notes": "format"}
+{"id": "q43", "question": "If the repo access request is still missing after 5 working days, what should I do?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["support ticket"], "notes": "tool access"}
+{"id": "q44", "question": "Does approved leave change my deadline?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["extends", "deadline"], "notes": "leave + deadline"}
+{"id": "q45", "question": "What are the steps in the onboarding process?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["portal", "mentor"], "notes": "onboarding"}
+{"id": "q46", "question": "How many working days after joining is a mentor assigned?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["3 working days"], "notes": "mentor"}
+{"id": "q47", "question": "What is the response time for a support ticket?", "answerable": true, "expected_doc": "SAMPLE_support_paths.pdf", "expected_keywords": ["3 working days"], "notes": "PDF document"}
+{"id": "q48", "question": "What is included in the day 1 checklist?", "answerable": true, "expected_doc": "SAMPLE_orientation_checklist.docx", "expected_keywords": ["invitation", "profile"], "notes": "DOCX document"}
+{"id": "q49", "question": "What is the maximum internship extension?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["2 weeks"], "notes": "duration"}
+{"id": "q50", "question": "Which components make up the task grade?", "answerable": true, "expected_doc": "SAMPLE_faq.csv", "expected_keywords": ["quality", "timeliness"], "notes": "grading"}

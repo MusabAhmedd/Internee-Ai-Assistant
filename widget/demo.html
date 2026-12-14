@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Internee.pk — AI Intern Assistant</title>
+<meta name="description" content="Instant, source-cited answers on internship tasks, deadlines, submissions, certificates and policies." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0B1220;
+    --ink-2: #475569;
+    --ink-3: #8492A6;
+    --line: #E5EAF0;
+    --line-2: #D5DCE5;
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --brand: #0F766E;
+    --brand-2: #14B8A6;
+    --brand-ink: #0B5D56;
+    --brand-soft: #E6F6F3;
+    --warn: #92400E;
+    --warn-bg: #FFF7E0;
+    --warn-line: #F5D88A;
+    --radius: 20px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+  svg { display: block; flex-shrink: 0; }
+  :focus-visible { outline: 2px solid var(--brand-2); outline-offset: 3px; border-radius: 6px; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand); letter-spacing: -.01em; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand);
+  }
+  .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+
+  /* ------------------------------------------------------------ buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; padding: 0 22px; border-radius: 14px;
+    font-size: 15px; font-weight: 600; letter-spacing: -.005em;
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, border-color .2s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-dark { background: var(--ink); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 10px 24px -10px rgba(11,18,32,.55); }
+  .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 16px 30px -10px rgba(11,18,32,.6); }
+  .btn-ghost { background: var(--surface); border: 1px solid var(--line-2); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(0,0,0,.5); }
+  .btn-sm { height: 38px; padding: 0 16px; font-size: 14px; border-radius: 11px; }
+
+  /* ------------------------------------------------------------ nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 248, 250, .82);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid rgba(213, 220, 229, .7);
+  }
+  .nav-in { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.025em; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, var(--brand-2), var(--brand));
+    box-shadow: 0 6px 14px -6px rgba(15,118,110,.7), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+  .nav-links a { display: block; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: color .15s, background .15s; }
+  .nav-links a:hover { color: var(--ink); background: rgba(11,18,32,.05); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .menu-btn { display: none; width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--line-2); background: var(--surface); place-items: center; }
+
+  /* ------------------------------------------------------------ hero */
+  .hero { position: relative; padding: 88px 0 72px; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(600px 380px at 82% 18%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(500px 340px at 8% 0%, rgba(15,118,110,.10), transparent 70%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%);
+  }
+  .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr .98fr; gap: 72px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink-2);
+    box-shadow: 0 1px 2px rgba(11,18,32,.04);
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+  .hero h1 { margin: 22px 0 20px; font-size: clamp(2.5rem, 5.2vw, 4.1rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
+  .hero h1 .serif { font-size: 1.08em; letter-spacing: -.02em; }
+  .lead { font-size: 18px; line-height: 1.65; color: var(--ink-2); max-width: 520px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .proof { display: flex; gap: 14px 22px; flex-wrap: wrap; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .proof div { display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; font-weight: 500; color: var(--ink-2); }
+  .proof svg { color: var(--brand); }
+
+  /* hero mock of the widget */
+  .mock-wrap { position: relative; justify-self: end; width: 100%; max-width: 430px; }
+  .mock-wrap::before {
+    content: ""; position: absolute; inset: -28px -24px; border-radius: 40px; z-index: 0;
+    background: linear-gradient(160deg, rgba(20,184,166,.28), rgba(15,118,110,.04) 60%);
+    filter: blur(2px);
+  }
+  .mock {
+    position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 50px 90px -30px rgba(11,18,32,.38), 0 16px 32px -12px rgba(11,18,32,.16);
+    transform: rotate(1.2deg);
+  }
+  .mk-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; color: #fff;
+    background: radial-gradient(120% 140% at 0% 0%, #14B8A6 0%, transparent 55%), linear-gradient(135deg, #0B1220, #0E2F36); }
+  .mk-av { position: relative; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); }
+  .mk-av::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px; border-radius: 50%; background: #4ADE80; border: 2px solid #0E2F36; }
+  .mk-head b { display: block; font-size: 15px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+  .mk-head span { font-size: 12px; color: rgba(255,255,255,.72); }
+  .mk-body { display: flex; flex-direction: column; gap: 16px; padding: 20px 18px; background: var(--bg); min-height: 420px; }
+  .mk-row { display: flex; gap: 10px; align-items: flex-start; opacity: 0; animation: rise .6s var(--ease) forwards; }
+  .mk-row.user { justify-content: flex-end; }
+  .mk-row:nth-child(1) { animation-delay: .3s; } .mk-row:nth-child(2) { animation-delay: .9s; } .mk-row:nth-child(3) { animation-delay: 1.5s; }
+  .mk-bot-av { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #fff; flex-shrink: 0; background: linear-gradient(135deg, var(--brand-2), var(--brand)); margin-top: 2px; }
+  .mk-stack { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; }
+  .mk-bubble { padding: 11px 14px; font-size: 14px; line-height: 1.6; border-radius: 18px; }
+  .mk-bubble.bot { background: #fff; border: 1px solid var(--line); border-top-left-radius: 6px; box-shadow: 0 1px 2px rgba(11,18,32,.04); }
+  .mk-bubble.user { background: linear-gradient(135deg, #0F766E, #0B5D56); color: #fff; border-bottom-right-radius: 6px; box-shadow: 0 6px 14px -6px rgba(15,118,110,.55); max-width: 86%; }
+  .mk-bubble strong { font-weight: 650; }
+  .mk-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--ink-2); }
+  .chip.grounded { background: var(--brand-soft); border-color: #CBEBE5; color: var(--brand-ink); }
+  .chip.curated { background: #EEF2FF; border-color: #D9E0FF; color: #3730A3; }
+  .chip.escalated { background: #FEF3C7; border-color: var(--warn-line); color: var(--warn); }
+  .chip.sample { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); text-transform: uppercase; letter-spacing: .06em; font-size: 10px; font-weight: 700; }
+  .conf { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-3); font-weight: 500; }
+  .conf i { width: 34px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; display: block; }
+  .conf i::after { content: ""; display: block; height: 100%; width: 91%; background: var(--brand-2); }
+  .src { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 11px; background: #fff; border: 1px solid var(--line); font-size: 12px; }
+  .src svg { color: var(--brand); } .src b { font-weight: 600; } .src span { color: var(--ink-3); }
+  .mk-foot { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: #fff; }
+  .mk-input { flex: 1; height: 40px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); padding: 0 14px; display: flex; align-items: center; font-size: 14px; color: var(--ink-3); }
+  .mk-send { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #0F766E, #0B5D56); box-shadow: 0 8px 16px -8px rgba(15,118,110,.7); }
+  .float-badge {
+    position: absolute; z-index: 2; right: -22px; bottom: -28px; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 40px -16px rgba(11,18,32,.3);
+    font-size: 13px; font-weight: 600; transform: rotate(-2deg); opacity: 0; animation: rise .6s var(--ease) 2s forwards;
+  }
+  .float-badge .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); }
+  .float-badge small { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-3); line-height: 1.3; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ------------------------------------------------------------ notice */
+  .notice { padding: 0 0 8px; }
+  .notice-in {
+    display: flex; gap: 14px; align-items: flex-start; padding: 16px 20px; border-radius: 16px;
+    background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn); font-size: 14px; line-height: 1.6;
+  }
+  .notice-in svg { margin-top: 3px; }
+  .notice-in p { flex: 1; }
+  .notice-in code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: rgba(146,64,14,.1); padding: 1px 7px; border-radius: 6px; }
+
+  /* ------------------------------------------------------------ sections */
+  .section { padding: 112px 0 0; }
+  .sec-head { max-width: 680px; margin-bottom: 52px; }
+  .sec-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+  .sec-head h2 { margin: 14px 0 14px; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+  .sec-head h2 .serif { font-size: 1.08em; }
+  .sec-head p { font-size: 17px; color: var(--ink-2); }
+
+  /* bento */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card {
+    position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .2s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 24px 40px -24px rgba(11,18,32,.25); }
+  .c-4 { grid-column: span 4; } .c-3 { grid-column: span 3; } .c-2 { grid-column: span 2; }
+  .ic-box { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); margin-bottom: 20px; border: 1px solid #CBEBE5; }
+  .card h3 { font-size: 18px; letter-spacing: -.02em; font-weight: 650; margin-bottom: 8px; line-height: 1.25; }
+  .card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+  .card.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; background: linear-gradient(160deg, #fff 40%, #F0FAF8); }
+  .card.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .card.dark p { color: rgba(255,255,255,.68); }
+  .card.dark .ic-box { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: var(--brand-2); }
+  .card.dark::after { content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,.35), transparent 70%); }
+  .cite-demo { display: flex; flex-direction: column; gap: 8px; }
+  .cite-demo .src { padding: 11px 12px; box-shadow: 0 8px 18px -12px rgba(11,18,32,.2); }
+  .cite-demo .src:nth-child(2) { margin-left: 18px; }
+  .cite-demo .q { padding: 12px 14px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 13.5px; align-self: flex-end; border-bottom-right-radius: 5px; }
+  .thumbs { display: flex; gap: 8px; margin-top: 18px; }
+  .thumbs span { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--bg); border: 1px solid var(--line); color: var(--ink-2); }
+  .thumbs span:first-child { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  /* steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; counter-reset: s; }
+  .steps::before { content: ""; position: absolute; top: 28px; left: 8%; right: 8%; height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 12px); }
+  .step { position: relative; text-align: center; padding: 0 12px; }
+  .step-n {
+    position: relative; z-index: 1; width: 56px; height: 56px; margin: 0 auto 22px; border-radius: 18px; display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--line-2); box-shadow: 0 10px 20px -12px rgba(11,18,32,.3);
+    font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 28px; color: var(--brand);
+  }
+  .step h3 { font-size: 18px; letter-spacing: -.02em; margin-bottom: 8px; font-weight: 650; }
+  .step p { font-size: 14.5px; color: var(--ink-2); max-width: 300px; margin: 0 auto; }
+
+  /* prompts */
+  .prompts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .prompt {
+    display: flex; flex-direction: column; gap: 14px; text-align: left; padding: 22px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line); min-height: 188px;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .2s;
+  }
+  .prompt:hover { transform: translateY(-3px); border-color: var(--brand-2); box-shadow: 0 24px 40px -22px rgba(15,118,110,.45); }
+  .prompt-top { display: flex; align-items: center; justify-content: space-between; }
+  .prompt .ic-box { margin: 0; width: 38px; height: 38px; border-radius: 11px; }
+  .prompt .go { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); border: 1px solid var(--line); transition: all .25s var(--ease); }
+  .prompt:hover .go { background: var(--brand); border-color: var(--brand); color: #fff; transform: translateX(2px); }
+  .prompt h3 { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+  .prompt q { quotes: "“" "”"; display: block; margin-top: 4px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+  .prompt .chip { margin-top: auto; align-self: flex-start; }
+  .chip.danger { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+
+  /* cta */
+  .cta { margin-top: 112px; }
+  .cta-in {
+    position: relative; overflow: hidden; border-radius: 28px; padding: 64px 40px; text-align: center; color: #fff;
+    background: radial-gradient(60% 120% at 100% 0%, rgba(20,184,166,.45), transparent 60%), radial-gradient(50% 100% at 0% 100%, rgba(15,118,110,.5), transparent 60%), var(--ink);
+  }
+  .cta-in h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); letter-spacing: -.035em; line-height: 1.1; font-weight: 700; max-width: 620px; margin: 0 auto 14px; text-wrap: balance; }
+  .cta-in h2 .serif { color: var(--brand-2); }
+  .cta-in p { color: rgba(255,255,255,.7); max-width: 480px; margin: 0 auto 30px; font-size: 16.5px; }
+
+  /* footer */
+  footer { margin-top: 96px; border-top: 1px solid var(--line); background: var(--surface); }
+  .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 32px 24px; max-width: var(--max); margin: 0 auto; }
+  .foot-in p { font-size: 13px; color: var(--ink-3); }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a { font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+  .foot-links a:hover { color: var(--brand); }
+
+  /* ------------------------------------------------------------ responsive */
+  @media (max-width: 980px) {
+    .hero { padding: 56px 0 56px; }
+    .hero .container { grid-template-columns: 1fr; gap: 56px; }
+    .mock-wrap { justify-self: center; }
+    .float-badge { right: -8px; }
+    .c-4, .c-3, .c-2 { grid-column: span 6; }
+    .card.feature { grid-template-columns: 1fr; }
+    .c-2 { grid-column: span 3; }
+    .prompts { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px 16px 16px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 24px 30px -20px rgba(11,18,32,.25); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px 14px; font-size: 15px; }
+    .menu-btn { display: grid; }
+    .nav-right .btn { display: none; }
+    .section { padding-top: 80px; }
+    .c-2 { grid-column: span 6; }
+    .steps { grid-template-columns: 1fr; gap: 36px; }
+    .steps::before { display: none; }
+    .prompts { grid-template-columns: 1fr; }
+    .prompt { min-height: 0; }
+    .cta { margin-top: 80px; }
+    .cta-in { padding: 48px 24px; border-radius: 22px; }
+    .proof { gap: 16px 24px; }
+    .mock { transform: none; }
+    .float-badge { display: none; }
+    .lead { font-size: 16.5px; }
+    .hero-cta .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .mk-row, .float-badge { opacity: 1; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-lifebuoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  </defs>
+</svg>
+<style>
+  .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+
+<!-- Navigation -->
+<header class="nav">
+  <div class="container nav-in">
+    <a href="#top" class="brand" aria-label="Internee.pk home">
+      <span class="brand-mark" aria-hidden="true"><svg class="i" width="17" height="17"><use href="#i-sparkles"/></svg></span>
+      Internee.pk
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#demo-prompts">Try it</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-dark btn-sm" id="launch-assistant">Launch assistant</button>
+      <button class="menu-btn" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <svg class="i"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="pill"><i aria-hidden="true"></i>Knowledge-grounded · citations on every answer</span>
+        <h1>Intern questions, answered <span class="serif">with sources.</span></h1>
+        <p class="lead">
+          Ask about tasks, deadlines, submissions, certificates or policies. The assistant answers from the
+          intern knowledge base, shows where each answer came from, and hands you to a human when it doesn't know.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-dark" id="hero-launch">Start a conversation
+            <svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-ghost" href="#features">Explore features</a>
+        </div>
+        <div class="proof">
+          <div><svg class="i" width="18" height="18"><use href="#i-shield"/></svg>Never invents answers</div>
+          <div><svg class="i" width="18" height="18"><use href="#i-globe"/></svg>English &amp; Roman Urdu</div>
+          <div><svg class="i" width="18" height="18"><use href="#i-lifebuoy"/></svg>Human escalation</div>
+        </div>
+      </div>
+
+      <div class="mock-wrap" aria-hidden="true">
+        <div class="mock">
+          <div class="mk-head">
+            <div class="mk-av"><svg class="i" width="19" height="19"><use href="#i-sparkles"/></svg></div>
+            <div><b>Intern Assistant</b><span>Answers from the intern knowledge base</span></div>
+          </div>
+          <div class="mk-body">
+            <div class="mk-row user">
+              <div class="mk-bubble user">What should the week 5 task contain, and when is it due?</div>
+            </div>
+            <div class="mk-row">
+              <div class="mk-bot-av"><svg class="i" width="14" height="14"><use href="#i-sparkles"/></svg></div>
+              <div class="mk-stack">
+                <div class="mk-bubble bot">Weekly tasks are due <strong>Sunday at 23:59 PKT</strong>. Your week 5 deliverable should include a feature build, documentation and a short demo recording.</div>
+                <div class="mk-meta">
+                  <span class="chip grounded"><svg class="i" width="12" height="12"><use href="#i-shield"/></svg>Grounded answer</span>
+                  <span class="conf"><i></i>91% match</span>
+                  <span class="chip sample">Sample data</span>
+                </div>
+                <div class="src"><svg class="i" width="15" height="15"><use href="#i-file"/></svg><b>SAMPLE_task_guidelines.md</b><span>/ Task deadlines</span></div>
+              </div>
+            </div>
+            <div class="mk-row">
+              <div class="mk-bot-av"><svg class="i" width="14" height="14"><use href="#i-sparkles"/></svg></div>
+              <div class="mk-stack">
+                <div class="mk-bubble bot">Want me to walk you through the submission format?</div>
+              </div>
+            </div>
+          </div>
+          <div class="mk-foot">
+            <div class="mk-input">Ask about tasks, deadlines…</div>
+            <div class="mk-send"><svg class="i" width="18" height="18"><use href="#i-send"/></svg></div>
+          </div>
+        </div>
+        <div class="float-badge">
+          <span class="ic"><svg class="i" width="17" height="17"><use href="#i-quote"/></svg></span>
+          <div>Cited source<small>Every RAG answer</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KB Status notice (SAMPLE disclosure - must remain visible) -->
+  <div class="notice">
+    <div class="container">
+      <div class="notice-in" role="status">
+        <svg class="i" width="18" height="18"><use href="#i-info"/></svg>
+        <p><strong>Sample knowledge base in use.</strong> Every answer in this demo comes from placeholder documents in
+          <code>/knowledge</code> (<code>SAMPLE_*.md/.pdf/.docx/.csv</code>) and is marked <em>Sample</em>.
+          Not Internee.pk policy until real documents are ingested.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Features</span>
+        <h2>Built for interns, <span class="serif">grounded</span> in your docs.</h2>
+        <p>Every capability below is implemented and connected to the live backend.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card feature c-4">
+          <div>
+            <div class="ic-box"><svg class="i"><use href="#i-book"/></svg></div>
+            <h3>Knowledge-grounded answers</h3>
+            <p>Responses are retrieved from the intern knowledge base using RAG, never invented. Each one lists the exact document and section it came from, so you can verify it in a click.</p>
+          </div>
+          <div class="cite-demo" aria-hidden="true">
+            <div class="q">When is the week 5 deadline?</div>
+            <div class="src"><svg class="i" width="15" height="15"><use href="#i-file"/></svg><b>task_guidelines.md</b><span>/ Deadlines</span></div>
+            <div class="src"><svg class="i" width="15" height="15"><use href="#i-file"/></svg><b>submission_faq.md</b><span>/ Late policy</span></div>
+          </div>
+        </article>
+
+        <article class="card c-2 dark">
+          <div class="ic-box"><svg class="i"><use href="#i-lifebuoy"/></svg></div>
+          <h3>Human escalation</h3>
+          <p>Questions the knowledge base can't answer are declined honestly and routed to intern support.</p>
+        </article>
+
+        <article class="card c-2">
+          <div class="ic-box"><svg class="i"><use href="#i-chat"/></svg></div>
+          <h3>AI-powered conversations</h3>
+          <p>Ask in plain English or Roman Urdu, typos included, and get a clear conversational answer.</p>
+        </article>
+        <article class="card c-2">
+          <div class="ic-box"><svg class="i"><use href="#i-upload"/></svg></div>
+          <h3>Task submission guidance</h3>
+          <p>Step-by-step help with deliverables, formats and deadlines through guided Rasa flows.</p>
+        </article>
+        <article class="card c-2">
+          <div class="ic-box"><svg class="i"><use href="#i-award"/></svg></div>
+          <h3>Certificate information</h3>
+          <p>See how to request your internship certificate and what it takes to qualify.</p>
+        </article>
+
+        <article class="card c-3">
+          <div class="ic-box"><svg class="i"><use href="#i-quote"/></svg></div>
+          <h3>Source citations</h3>
+          <p>Document and section on every grounded answer, plus a confidence score and a visible Sample tag while the knowledge base is placeholder content.</p>
+        </article>
+        <article class="card c-3">
+          <div class="ic-box"><svg class="i"><use href="#i-up"/></svg></div>
+          <h3>Feedback on every answer</h3>
+          <p>Rate answers with a thumbs up or down so the team knows which documents to improve.</p>
+          <div class="thumbs" aria-hidden="true"><span><svg class="i" width="16" height="16"><use href="#i-up"/></svg></span><span><svg class="i" width="16" height="16"><use href="#i-down"/></svg></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>From question to <span class="serif">cited</span> answer in three steps.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n" aria-hidden="true">1</div>
+          <h3>Ask your question</h3>
+          <p>Type anything about internship tasks, deadlines, submissions, certificates or policies.</p>
+        </div>
+        <div class="step">
+          <div class="step-n" aria-hidden="true">2</div>
+          <h3>The assistant retrieves</h3>
+          <p>It searches the knowledge base and matches your question to the right document and section.</p>
+        </div>
+        <div class="step">
+          <div class="step-n" aria-hidden="true">3</div>
+          <h3>Get an answer you can check</h3>
+          <p>A clear reply with citations, or an honest "I don't know" with a path to human support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo prompts -->
+  <section class="section" id="demo-prompts">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="eyebrow">Try it</span>
+        <h2>Pick a prompt, <span class="serif">see what happens.</span></h2>
+        <p>Each one opens the chat widget and sends the message to the live backend.</p>
+      </div>
+      <div class="prompts">
+        <button class="prompt" data-say="When is the task deadline?">
+          <div class="prompt-top"><span class="ic-box"><svg class="i" width="19" height="19"><use href="#i-calendar"/></svg></span><span class="go"><svg class="i" width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+          <div><h3>Deadline FAQ</h3><q>When is the task deadline?</q></div>
+          <span class="chip curated">Curated answer</span>
+        </button>
+        <button class="prompt" data-say="What should the week 5 task contain?">
+          <div class="prompt-top"><span class="ic-box"><svg class="i" width="19" height="19"><use href="#i-file"/></svg></span><span class="go"><svg class="i" width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+          <div><h3>Task guidance</h3><q>What should the week 5 task contain?</q></div>
+          <span class="chip grounded">Grounded + citation</span>
+        </button>
+        <button class="prompt" data-say="How do I get my certificate?">
+          <div class="prompt-top"><span class="ic-box"><svg class="i" width="19" height="19"><use href="#i-award"/></svg></span><span class="go"><svg class="i" width="14" height="14"><use href="#i-arrow"/></svg></span></div>
+          <div><h3>Certificate flow</h3><q>How do I get my certificate?</q></div>
+          <span class="chip curated">Curated answer</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-in">
+        <h2>Ask your first question <span class="serif">right now.</span></h2>
+        <p>No sign-up. Open the assistant and see how a cited answer looks.</p>
+        <button class="btn btn-light" id="cta-launch">Open the assistant
+          <svg class="i" width="18" height="18"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <a href="#top" class="brand" aria-label="Internee.pk home">
+      <span class="brand-mark" aria-hidden="true"><svg class="i" width="17" height="17"><use href="#i-sparkles"/></svg></span>
+      Internee.pk
+    </a>
+    <p>AI Intern Assistant · built with RAG, Rasa and Flask · Sample knowledge base in demo.</p>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#demo-prompts">Try it</a>
+      <a href="/health">System health</a>
+    </div>
+  </div>
+</footer>
+
+<!-- The entire integration: one script tag. -->
+<script src="/chat-widget.js" data-api-base="" data-title="Intern Assistant" defer></script>
+
+<script>
+  (function () {
+    var mobileBtn = document.getElementById("mobile-menu");
+    var links = document.getElementById("nav-links");
+
+    function setMenu(open) {
+      links.classList.toggle("open", open);
+      mobileBtn.setAttribute("aria-expanded", String(open));
+    }
+    mobileBtn.addEventListener("click", function () { setMenu(!links.classList.contains("open")); });
+    links.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+
+    // Launch buttons open the widget
+    ["launch-assistant", "hero-launch", "cta-launch"].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", function () { if (window.InterneeChat) window.InterneeChat.open(); });
+    });
+
+    // Prompt cards send their text to the widget
+    document.querySelectorAll(".prompt[data-say]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (window.InterneeChat) window.InterneeChat.send(btn.getAttribute("data-say"));
+      });
+    });
+  })();
+</script>
+</body>
+</html>

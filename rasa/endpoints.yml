@@ -1,0 +1,16 @@
+# Rasa endpoints. Conversation state is persisted in SQLite so restarts keep context.
+# NOTE: Rasa expands plain ${VAR} only (no ${VAR:default} syntax), so every variable
+# below must be set in the environment. docker-compose.yml sets all three.
+tracker_store:
+  type: SQL
+  dialect: "sqlite"
+  db: ${RASA_TRACKER_DB}
+
+event_broker:
+  type: SQL
+  dialect: "sqlite"
+  db: ${RASA_EVENT_DB}
+
+action_endpoint:
+  url: ${ACTION_ENDPOINT_URL}
+

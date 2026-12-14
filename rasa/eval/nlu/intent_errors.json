@@ -1,0 +1,122 @@
+[
+  {
+    "text": "morning, hope you are well",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.8899011611938477
+    }
+  },
+  {
+    "text": "alright, I will head out now",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.19940364360809326
+    }
+  },
+  {
+    "text": "am I chatting with a machine",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "inform_deliverable",
+      "confidence": 0.6393589377403259
+    }
+  },
+  {
+    "text": "how do I hand in my weekly assignment",
+    "intent": "task_submission",
+    "intent_prediction": {
+      "name": "mentor_assignment",
+      "confidence": 0.3385680317878723
+    }
+  },
+  {
+    "text": "which portal page takes the submission",
+    "intent": "task_submission",
+    "intent_prediction": {
+      "name": "tech_issue",
+      "confidence": 0.3547644317150116
+    }
+  },
+  {
+    "text": "by when must I submit this week",
+    "intent": "task_deadline",
+    "intent_prediction": {
+      "name": "task_submission_guide",
+      "confidence": 0.2648524045944214
+    }
+  },
+  {
+    "text": "what should the deliverable contain",
+    "intent": "task_guidelines",
+    "intent_prediction": {
+      "name": "submission_format",
+      "confidence": 0.3815005123615265
+    }
+  },
+  {
+    "text": "how can I obtain my completion certificate",
+    "intent": "certificate_request",
+    "intent_prediction": {
+      "name": "inform_certificate",
+      "confidence": 0.8150937557220459
+    }
+  },
+  {
+    "text": "where is my certificate in the process",
+    "intent": "certificate_query",
+    "intent_prediction": {
+      "name": "certificate_request",
+      "confidence": 0.8469558954238892
+    }
+  },
+  {
+    "text": "how will my task be evaluated",
+    "intent": "grading_criteria",
+    "intent_prediction": {
+      "name": "inform_task",
+      "confidence": 0.2856348752975464
+    }
+  },
+  {
+    "text": "I am waiting for mentor comments",
+    "intent": "project_feedback",
+    "intent_prediction": {
+      "name": "mentor_assignment",
+      "confidence": 0.8616377711296082
+    }
+  },
+  {
+    "text": "internship kitne time ki hai",
+    "intent": "internship_duration",
+    "intent_prediction": {
+      "name": "working_hours",
+      "confidence": 0.41442373394966125
+    }
+  },
+  {
+    "text": "explain the first week steps",
+    "intent": "onboarding_process",
+    "intent_prediction": {
+      "name": "task_guidelines",
+      "confidence": 0.49020692706108093
+    }
+  },
+  {
+    "text": "do you want a zip or a pdf",
+    "intent": "submission_format",
+    "intent_prediction": {
+      "name": "inform_deliverable",
+      "confidence": 0.598360538482666
+    }
+  },
+  {
+    "text": "can I use an AI tool for my task",
+    "intent": "plagiarism_policy",
+    "intent_prediction": {
+      "name": "tool_access",
+      "confidence": 0.40060317516326904
+    }
+  }
+]

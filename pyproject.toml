@@ -1,0 +1,25 @@
+[project]
+name = "internee-intern-assistant"
+version = "1.0.0"
+description = "24/7 AI assistant for Internee.pk intern queries (Rasa + RAG + Flask gateway)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [".venv", ".venv-gw", "data", "docs/eval", "rasa/models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"eval/run_rag_eval.py" = ["E402"]

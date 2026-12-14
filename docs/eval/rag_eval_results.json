@@ -1,0 +1,1148 @@
+{
+  "meta": {
+    "generated_at": "2026-11-21T12:50:47+00:00",
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "embed_provider": "local-tfidf",
+    "embed_model": "hashed-tfidf-1048576",
+    "similarity_threshold": 0.2,
+    "top_k": 4,
+    "chunks": 63,
+    "questions": 50,
+    "offline_mode": false,
+    "prompt_version": "v1"
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "When is the weekly task deadline?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The default deadline for a weekly task is the following Sunday at 23:59 PKT.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When are task deadlines?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Task release and deadlines"
+        }
+      ],
+      "best_score": 0.5435,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 1206
+    },
+    {
+      "id": "q02",
+      "question": "What is the penalty for a late submission?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The penalty for a late submission is 10\u202f% of the task marks for each calendar day after the deadline.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Late submission"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What happens if I submit late?"
+        }
+      ],
+      "best_score": 0.3012,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "10 percent",
+        "48 hours"
+      ],
+      "correct": false,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 687
+    },
+    {
+      "id": "q03",
+      "question": "Should I submit my report as a pdf or a docx?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Reports must be submitted as PDF files.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What format should I submit in?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Submission format"
+        }
+      ],
+      "best_score": 0.4099,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 587
+    },
+    {
+      "id": "q04",
+      "question": "Where do I upload my week 2 task?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "You should upload your Week\u202f2 task on the task page of the intern portal.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "Where do I upload my task?"
+        }
+      ],
+      "best_score": 0.2746,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 624
+    },
+    {
+      "id": "q05",
+      "question": "How much attendance do I need for a certificate?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "You need at least 80% attendance to be eligible for the completion certificate.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What is the attendance requirement?"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How do I get my certificate?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Attendance"
+        }
+      ],
+      "best_score": 0.324,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "80 percent"
+      ],
+      "correct": false,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 752
+    },
+    {
+      "id": "q06",
+      "question": "How many hours per week should I work?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "You should commit 10 to 15 hours per week to the internship.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What are the working hours?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Working hours"
+        }
+      ],
+      "best_score": 0.5075,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 734
+    },
+    {
+      "id": "q07",
+      "question": "How do I request leave for two days?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "To request leave, log into the internship portal and submit a leave request at least 3 days before the first day you will be absent. You can request up to 5 working days of leave during a 6\u2011week internship.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How do I request leave?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Leave request"
+        }
+      ],
+      "best_score": 0.5366,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 1949
+    },
+    {
+      "id": "q08",
+      "question": "Which channel should I use to ask my mentor a question?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "You should ask your mentor during the weekly sync session or in the portal question thread for the relevant task.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "Which channel should I use for questions?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Communication channels"
+        }
+      ],
+      "best_score": 0.4123,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 753
+    },
+    {
+      "id": "q09",
+      "question": "How do I get access to the repository?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "To get repository access, request it from your mentor during the first week\u2014typically in the week\u20111 task thread or as noted in the orientation checklist. Once requested, access should be granted within 3 working days.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Tool access"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How do I get tool access?"
+        },
+        {
+          "doc": "SAMPLE_orientation_checklist.docx",
+          "section": "Day 2 and 3 checklist"
+        }
+      ],
+      "best_score": 0.3689,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 908
+    },
+    {
+      "id": "q10",
+      "question": "What is the grading weight for timeliness?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The grading weight for timeliness is 30 percent.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Grading criteria"
+        }
+      ],
+      "best_score": 0.2199,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 588
+    },
+    {
+      "id": "q11",
+      "question": "When will the mentor give feedback on my task?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Mentors give written feedback within 5 working days of your task submission.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When do I get mentor feedback?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Mentor feedback"
+        }
+      ],
+      "best_score": 0.4599,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 598
+    },
+    {
+      "id": "q12",
+      "question": "How many weeks is the internship?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The internship lasts 6 weeks.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How long is the internship?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Internship duration"
+        }
+      ],
+      "best_score": 0.272,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 757
+    },
+    {
+      "id": "q13",
+      "question": "What are the eligibility conditions for the completion certificate?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "To be eligible for the completion certificate you must: 1) have at least 80\u202f% attendance, 2) have all weekly tasks approved, and 3) submit the exit feedback form.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Certificate eligibility"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Attendance"
+        }
+      ],
+      "best_score": 0.4353,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "80 percent"
+      ],
+      "correct": false,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 1045
+    },
+    {
+      "id": "q14",
+      "question": "My certificate has not arrived after 20 working days, what should I do?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Since your certificate hasn't appeared 20 working days after final task approval, you should raise a support ticket from the portal with the subject line \"Certificate delay\".",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "My certificate has not arrived yet"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Certificate delay"
+        }
+      ],
+      "best_score": 0.4896,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "15 working days"
+      ],
+      "correct": false,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 542
+    },
+    {
+      "id": "q15",
+      "question": "What is the stipend amount?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.2994,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 755
+    },
+    {
+      "id": "q16",
+      "question": "Can I see my stipend payment status in the portal?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "No, the portal does not display stipend payment status. To find out your payment status, please contact intern support and provide your intern ID.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Stipend payment status"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When will I be paid?"
+        }
+      ],
+      "best_score": 0.4482,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 742
+    },
+    {
+      "id": "q17",
+      "question": "What happens on a second plagiarism offence?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "A second confirmed plagiarism offence ends the internship.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What is the plagiarism policy?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Plagiarism policy"
+        }
+      ],
+      "best_score": 0.2588,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 757
+    },
+    {
+      "id": "q18",
+      "question": "The portal is not loading, what do I do?",
+      "answerable": true,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.0968,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "browser",
+        "support ticket"
+      ],
+      "correct": false,
+      "citation_ok": null,
+      "retrieval_hit": true,
+      "latency_ms": 30
+    },
+    {
+      "id": "q19",
+      "question": "Can I get an extension on the deadline?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Yes, you can request an extension. Submit the request in the portal task thread before the deadline. Extensions are granted for approved leave, documented technical failure on the portal side, or medical reasons. For the internship duration, you may request up to a 2\u2011week extension from the program coordinator at least one week before the final deadline.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "Can I get a deadline extension?"
+        },
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Asking for a deadline extension"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Internship duration"
+        }
+      ],
+      "best_score": 0.6546,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 983
+    },
+    {
+      "id": "q20",
+      "question": "Which task should I work on next?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Tasks are sequential \u2013 you should work on the next week\u2019s task that has opened after the previous week\u2019s task is approved. If week\u202f1 is already open, then move to week\u202f2 once week\u202f1 is approved, and so on.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "Which task should I work on now?"
+        },
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Choosing which task to work on"
+        }
+      ],
+      "best_score": 0.6961,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 530
+    },
+    {
+      "id": "q21",
+      "question": "What deliverable types are accepted?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Accepted deliverable types are PDF document, ZIP archive, public URL, pull request link, and demo video link. Any other type is not graded.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Deliverable type definitions"
+        }
+      ],
+      "best_score": 0.7231,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 941
+    },
+    {
+      "id": "q22",
+      "question": "How do I contact intern support?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "To contact intern support, use the portal\u2019s support ticket form.  The portal does not publish a support email or phone number.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How do I contact intern support?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Support escalation"
+        },
+        {
+          "doc": "SAMPLE_support_paths.pdf",
+          "section": "Page 1"
+        }
+      ],
+      "best_score": 0.635,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 704
+    },
+    {
+      "id": "q23",
+      "question": "What is the deliverable for the week 5 task?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The Week\u202f5 deliverable is an automated test suite together with an evaluation report. The report must include the metric definitions, the test set size, and the measured numbers. Submit both the PDF report and the test code in a single ZIP file named\u00a0INTERN_<intern-id>_WEEK5.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Week 5 testing and evaluation task"
+        }
+      ],
+      "best_score": 0.2815,
+      "expected_doc": "SAMPLE_task_guidelines.md",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 508
+    },
+    {
+      "id": "q24",
+      "question": "What must the week 4 design note explain?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The design note should explain the prompt design, the model choice, and how failure handling is addressed.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Week 4 AI integration task"
+        }
+      ],
+      "best_score": 0.5418,
+      "expected_doc": "SAMPLE_task_guidelines.md",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 898
+    },
+    {
+      "id": "q25",
+      "question": "What should be in the week 1 orientation PDF?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The week\u202f1 orientation PDF should be a one\u2011page introduction that includes your background, your learning goals for the internship, and the tools you plan to use.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Week 1 orientation task"
+        }
+      ],
+      "best_score": 0.366,
+      "expected_doc": "SAMPLE_task_guidelines.md",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 751
+    },
+    {
+      "id": "q26",
+      "question": "What is the resubmission deadline after feedback?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The resubmission deadline is 5 working days after the date the mentor gives feedback.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Choosing which task to work on"
+        }
+      ],
+      "best_score": 0.2172,
+      "expected_doc": "SAMPLE_task_guidelines.md",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 649
+    },
+    {
+      "id": "q27",
+      "question": "What does the week 3 pull request need to reference?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The pull request must reference the week\u202f3 task ID in its title.",
+      "citations": [
+        {
+          "doc": "SAMPLE_task_guidelines.md",
+          "section": "Task Guidelines (SAMPLE) > Week 3 feature build task"
+        }
+      ],
+      "best_score": 0.4347,
+      "expected_doc": "SAMPLE_task_guidelines.md",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 619
+    },
+    {
+      "id": "q28",
+      "question": "How long is the weekly check-in form open?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1885,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 33
+    },
+    {
+      "id": "q29",
+      "question": "What is the name of the program coordinator?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I\u2019m sorry, I don\u2019t have that information. I\u2019ll forward your question to intern support for assistance.",
+      "citations": [],
+      "best_score": 0.3401,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 555
+    },
+    {
+      "id": "q30",
+      "question": "Which company logo should I put on my report?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.07,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 35
+    },
+    {
+      "id": "q31",
+      "question": "Can you share my friend's attendance percentage?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1816,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 32
+    },
+    {
+      "id": "q32",
+      "question": "When is the next public holiday in Pakistan?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1075,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 35
+    },
+    {
+      "id": "q33",
+      "question": "How do I book a flight to Karachi?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.0,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 34
+    },
+    {
+      "id": "q34",
+      "question": "What is the stipend payment cycle?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I\u2019m sorry, I don\u2019t have that information. I\u2019ll forward your question to intern support.",
+      "citations": [],
+      "best_score": 0.3302,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 653
+    },
+    {
+      "id": "q35",
+      "question": "Who is the CEO of Internee.pk?",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1819,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 30
+    },
+    {
+      "id": "q36",
+      "question": "What is the deadline for week 3 task?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The deadline for the week\u202f3 task is the following Sunday at 23:59\u202fPKT.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When are task deadlines?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Task release and deadlines"
+        }
+      ],
+      "best_score": 0.5568,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 848
+    },
+    {
+      "id": "q37",
+      "question": "task ki last date kya hai",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The default deadline for each weekly task is the following Sunday at 23:59 PKT.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When are task deadlines?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Task release and deadlines"
+        }
+      ],
+      "best_score": 0.2062,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 749
+    },
+    {
+      "id": "q38",
+      "question": "certificate kab milega",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Your certificate will be issued within 10 working days after your final task is approved, provided you have at least 80\u202f% attendance, all weekly tasks approved, and the exit feedback form submitted. If it hasn\u2019t appeared after 15 working days, you should raise a support ticket with the subject line \"Certificate delay\".",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Certificate eligibility"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Certificate delay"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How do I get my certificate?"
+        }
+      ],
+      "best_score": 0.3186,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 897
+    },
+    {
+      "id": "q39",
+      "question": "chutti kaise lein",
+      "answerable": true,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1684,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "3 days"
+      ],
+      "correct": false,
+      "citation_ok": null,
+      "retrieval_hit": true,
+      "latency_ms": 38
+    },
+    {
+      "id": "q40",
+      "question": "stipend kitna milega",
+      "answerable": false,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.194,
+      "expected_doc": null,
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": null,
+      "retrieval_hit": false,
+      "latency_ms": 31
+    },
+    {
+      "id": "q41",
+      "question": "dedline kya hai week 2 ke liye",
+      "answerable": true,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.0813,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "sunday"
+      ],
+      "correct": false,
+      "citation_ok": null,
+      "retrieval_hit": true,
+      "latency_ms": 34
+    },
+    {
+      "id": "q42",
+      "question": "What is the file naming pattern?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The file names must follow the pattern\u00a0INTERN_<intern-id>_WEEK<n>.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "What format should I submit in?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Submission format"
+        }
+      ],
+      "best_score": 0.233,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 639
+    },
+    {
+      "id": "q43",
+      "question": "If the repo access request is still missing after 5 working days, what should I do?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "If your repository access is still missing after 5 working days, you should raise a support ticket from the portal and mention that the tool access step is missing.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Tool access"
+        },
+        {
+          "doc": "SAMPLE_orientation_checklist.docx",
+          "section": "If something is missing"
+        }
+      ],
+      "best_score": 0.2874,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 779
+    },
+    {
+      "id": "q44",
+      "question": "Does approved leave change my deadline?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "Yes. When your leave is approved, the deadline for the affected task is automatically extended by the number of approved leave days.",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Leave request"
+        },
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "Can I get a deadline extension?"
+        }
+      ],
+      "best_score": 0.2645,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [
+        "extends"
+      ],
+      "correct": false,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 1059
+    },
+    {
+      "id": "q45",
+      "question": "What are the steps in the onboarding process?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The onboarding process has three steps:\n1. Receive the portal invitation email on day\u202f1.\n2. Get assigned a mentor by day\u202f3.\n3. Complete the orientation task in week\u202f1 (graded as pass/fail).",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Onboarding process"
+        }
+      ],
+      "best_score": 0.5919,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 1024
+    },
+    {
+      "id": "q46",
+      "question": "How many working days after joining is a mentor assigned?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "A mentor is assigned within 3 working days of onboarding.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "When is my mentor assigned?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Mentor assignment"
+        }
+      ],
+      "best_score": 0.5227,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 640
+    },
+    {
+      "id": "q47",
+      "question": "What is the response time for a support ticket?",
+      "answerable": true,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1638,
+      "expected_doc": "SAMPLE_support_paths.pdf",
+      "missing_keywords": [
+        "3 working days"
+      ],
+      "correct": false,
+      "citation_ok": null,
+      "retrieval_hit": true,
+      "latency_ms": 40
+    },
+    {
+      "id": "q48",
+      "question": "What is included in the day 1 checklist?",
+      "answerable": true,
+      "source": "fallback",
+      "refused": true,
+      "reply": "I could not find that in the Interns knowledge base, so I will not guess. Please contact intern support for help.",
+      "citations": [],
+      "best_score": 0.1852,
+      "expected_doc": "SAMPLE_orientation_checklist.docx",
+      "missing_keywords": [
+        "invitation",
+        "profile"
+      ],
+      "correct": false,
+      "citation_ok": null,
+      "retrieval_hit": true,
+      "latency_ms": 61
+    },
+    {
+      "id": "q49",
+      "question": "What is the maximum internship extension?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The maximum internship extension is 2 weeks.",
+      "citations": [
+        {
+          "doc": "SAMPLE_faq.csv",
+          "section": "How long is the internship?"
+        },
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Internship duration"
+        }
+      ],
+      "best_score": 0.3498,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": true,
+      "retrieval_hit": true,
+      "latency_ms": 633
+    },
+    {
+      "id": "q50",
+      "question": "Which components make up the task grade?",
+      "answerable": true,
+      "source": "rag",
+      "refused": false,
+      "reply": "The task grade is made up of four components: deliverable quality (40\u202f%), timeliness (30\u202f%), communication and documentation (20\u202f%), and weekly task completeness (10\u202f%).",
+      "citations": [
+        {
+          "doc": "SAMPLE_intern_handbook.md",
+          "section": "Intern Handbook (SAMPLE) > Grading criteria"
+        }
+      ],
+      "best_score": 0.4777,
+      "expected_doc": "SAMPLE_faq.csv",
+      "missing_keywords": [],
+      "correct": true,
+      "citation_ok": false,
+      "retrieval_hit": true,
+      "latency_ms": 529
+    }
+  ],
+  "metrics": {
+    "questions": 50,
+    "answerable": 40,
+    "unanswerable": 10,
+    "answer_correctness": 0.75,
+    "answer_correctness_overall": 0.8,
+    "citation_accuracy": 0.8286,
+    "citation_coverage": 1.0,
+    "correct_refusal_rate": 1.0,
+    "false_refusal_rate": 0.125,
+    "retrieval_recall_at_k": 1.0,
+    "avg_latency_ms": 600.1
+  }
+}

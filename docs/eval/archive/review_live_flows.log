@@ -1,0 +1,82 @@
+
+SESSION review-f-task
+USER: guide me to submit my task HTTP 200 intent task_submission_guide source faq stage form
+BOT: Which task are you submitting? For example: week 3 feature build.
+CITATIONS: []
+USER: feature build HTTP 200 intent inform_task source faq stage form
+BOT: Which week is the task for? Please say a week number from 1 to 6.
+CITATIONS: []
+USER: 3 HTTP 200 intent nlu_fallback source faq stage form
+BOT: What are you submitting: a PDF document, a ZIP archive, or a public URL?
+CITATIONS: []
+USER: zip HTTP 200 intent nlu_fallback source rag stage form
+BOT: Here is your submission checklist for week 3 (feature build), deliverable type: zip:
+Offline mode (no LLM key configured): this answer is copied directly from the knowledge base rather than generated. Week 3 deliverable: a working feature in the assigned repository, submitted as a pull
+request link in the portal text field plus a ZIP of any local configuration. The pull
+request must reference the week 3 task id in the title. Week 4 deliverable: an AI endpoint integrated into the week 3 feature, plus a short design
+note as PDF explaining prompt design, model choice, and failure handling. Submission format
+is a ZIP named `INTERN_<intern-id>_WEEK4` containing the design note and a link file.
+CITATIONS: [{'doc': 'SAMPLE_task_guidelines.md', 'section': 'Task Guidelines (SAMPLE) > Week 3 feature build task'}, {'doc': 'SAMPLE_task_guidelines.md', 'section': 'Task Guidelines (SAMPLE) > Week 4 AI integration task'}]
+
+SESSION review-f-cert
+USER: check my certificate status HTTP 200 intent certificate_query source faq stage form
+BOT: Which document do you need: the completion certificate or an experience letter?
+CITATIONS: []
+USER: completion HTTP 200 intent inform_certificate source faq stage form
+BOT: Which week of the internship are you in right now? Please answer with a number from 1 to 6.
+CITATIONS: []
+USER: 3 HTTP 200 intent nlu_fallback source rag stage form
+BOT: I cannot look up your personal record, so I cannot confirm your own status. I can tell you the published rules that decide it.
+For your completion request in week 3: Offline mode (no LLM key configured): this answer is copied directly from the knowledge base rather than generated. Q: How do I get my certificate?
+A: The certificate is issued when you have at least 80 percent attendance The completion certificate is issued when three conditions are met: at least 80 percent
+attendance, all weekly tasks approved, and the exit feedback form submitted. Certificates
+are issued within 10 working days of the final task approval and are downloadable from the
+portal.
+CITATIONS: [{'doc': 'SAMPLE_faq.csv', 'section': 'How do I get my certificate?'}, {'doc': 'SAMPLE_intern_handbook.md', 'section': 'Intern Handbook (SAMPLE) > Certificate eligibility'}]
+
+SESSION review-f-invalid
+USER: guide me to submit my task HTTP 200 intent task_submission_guide source faq stage form
+BOT: Which task are you submitting? For example: week 3 feature build.
+CITATIONS: []
+USER: feature build HTTP 200 intent inform_task source faq stage form
+BOT: Which week is the task for? Please say a week number from 1 to 6.
+CITATIONS: []
+USER: seven HTTP 200 intent goodbye source faq stage form
+BOT: I need a week number from 1 to 6, for example: week 3.
+Which week is the task for? Please say a week number from 1 to 6.
+CITATIONS: []
+USER: 3 HTTP 200 intent nlu_fallback source faq stage form
+BOT: What are you submitting: a PDF document, a ZIP archive, or a public URL?
+CITATIONS: []
+USER: zip HTTP 200 intent nlu_fallback source rag stage form
+BOT: Here is your submission checklist for week 3 (feature build), deliverable type: zip:
+Offline mode (no LLM key configured): this answer is copied directly from the knowledge base rather than generated. Week 3 deliverable: a working feature in the assigned repository, submitted as a pull
+request link in the portal text field plus a ZIP of any local configuration. The pull
+request must reference the week 3 task id in the title. Week 4 deliverable: an AI endpoint integrated into the week 3 feature, plus a short design
+note as PDF explaining prompt design, model choice, and failure handling. Submission format
+is a ZIP named `INTERN_<intern-id>_WEEK4` containing the design note and a link file.
+CITATIONS: [{'doc': 'SAMPLE_task_guidelines.md', 'section': 'Task Guidelines (SAMPLE) > Week 3 feature build task'}, {'doc': 'SAMPLE_task_guidelines.md', 'section': 'Task Guidelines (SAMPLE) > Week 4 AI integration task'}]
+
+SESSION review-f-human
+USER: guide me to submit my task HTTP 200 intent task_submission_guide source faq stage form
+BOT: Which task are you submitting? For example: week 3 feature build.
+CITATIONS: []
+USER: I want to talk to a human HTTP 200 intent contact_human source faq stage form
+BOT: To speak with a human, please reach intern support through the portal support ticket form (SAMPLE value) and include your intern ID, the week number and the task name.
+CITATIONS: []
+
+SESSION review-f-switch
+USER: guide me to submit my task HTTP 200 intent task_submission_guide source faq stage form
+BOT: Which task are you submitting? For example: week 3 feature build.
+CITATIONS: []
+USER: what is the stipend policy HTTP 200 intent stipend_policy source faq stage form
+BOT: Which week is the task for? Please say a week number from 1 to 6.
+CITATIONS: []
+
+SESSION review-f-small
+USER: hello HTTP 200 intent greet source faq stage form
+BOT: Hello! I am the Internee.pk intern assistant. I can answer questions about tasks, deadlines, submissions, attendance, certificates and internship policy.
+CITATIONS: []
+USER: goodbye HTTP 200 intent goodbye source faq stage form
+BOT: Goodbye, and good luck with your tasks. I am here 24/7 if you need me.
+CITATIONS: []

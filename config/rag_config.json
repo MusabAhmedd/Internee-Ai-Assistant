@@ -1,0 +1,21 @@
+{
+  "prompt_version": "v1",
+  "faq_intent_confidence_threshold": 0.8,
+  "retrieval": {
+    "top_k": 4,
+    "similarity_threshold": {
+      "openai": 0.35,
+      "local-tfidf": 0.2
+    }
+  },
+  "chunking": {
+    "chunk_size": 900,
+    "chunk_overlap": 150
+  },
+  "rate_limit": {
+    "requests_per_minute": 30,
+    "burst": 10
+  },
+  "openai_timeout_seconds": 20,
+  "openai_max_retries": 3
+}

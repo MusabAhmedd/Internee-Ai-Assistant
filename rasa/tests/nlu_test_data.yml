@@ -1,0 +1,166 @@
+version: "3.1"
+
+# Held-out NLU test set. These phrasings are NOT in data/nlu.yml, so the report from
+# `rasa test nlu` measures generalisation rather than memorisation.
+nlu:
+- intent: greet
+  examples: |
+    - hey hello there
+    - morning, hope you are well
+    - salam, I have a question
+- intent: goodbye
+  examples: |
+    - alright, I will head out now
+    - catch you later
+    - closing the chat now
+- intent: thank_you
+  examples: |
+    - much appreciated
+    - that answers it, thank you
+    - shukriya, very kind
+- intent: bot_challenge
+  examples: |
+    - am I chatting with a machine
+    - is this an automated assistant
+    - you are not a person, right
+- intent: task_submission
+  examples: |
+    - how do I hand in my weekly assignment
+    - which portal page takes the submission
+    - is there an upload option for tasks
+- intent: task_deadline
+  examples: |
+    - by when must I submit this week
+    - what is the latest time to submit
+    - deadline for this week please
+- intent: task_guidelines
+  examples: |
+    - what exactly does this week task need
+    - describe the task requirements
+    - what should the deliverable contain
+- intent: task_submission_guide
+  examples: |
+    - take me through submitting my task
+    - I need a walkthrough for submission
+    - help me step by step to submit
+- intent: certificate_request
+  examples: |
+    - how can I obtain my completion certificate
+    - what do I need for the internship certificate
+    - certificate milne ke liye kya karna hai
+- intent: certificate_query
+  examples: |
+    - where is my certificate in the process
+    - any update on my certificate
+    - certificate ki status kya hai
+- intent: certificate_delay
+  examples: |
+    - I still have not received my certificate
+    - certificate is very late now
+    - weeks passed and no certificate
+- intent: stipend_policy
+  examples: |
+    - tell me about the stipend rules
+    - does this internship pay anything
+    - stipend ka policy batao
+- intent: stipend_payment_status
+  examples: |
+    - where is my stipend payment
+    - when will the payment come
+    - stipend abhi tak nahi aaya
+- intent: attendance_policy
+  examples: |
+    - how strict is attendance
+    - attendance requirement kitni hai
+    - what attendance do I need for the certificate
+- intent: leave_request
+  examples: |
+    - I want to apply for a leave
+    - how do I take two days off
+    - chutti lene ka process kya hai
+- intent: working_hours
+  examples: |
+    - how many hours do interns work
+    - is the schedule flexible
+    - daily kitne ghante dena hoga
+- intent: communication_channels
+  examples: |
+    - where do interns communicate
+    - which platform is used for updates
+    - mentor se contact kaise karun
+- intent: tool_access
+  examples: |
+    - I still do not have repo access
+    - how do I request tools
+    - access nahi mila tool ka
+- intent: grading_criteria
+  examples: |
+    - what is the marking scheme
+    - how will my task be evaluated
+    - marks kaise calculate hote hain
+- intent: project_feedback
+  examples: |
+    - I am waiting for mentor comments
+    - when will my task be reviewed
+    - feedback kab tak aayega
+- intent: internship_duration
+  examples: |
+    - how many weeks does the internship last
+    - can I get an extension of the internship
+    - internship kitne time ki hai
+- intent: onboarding_process
+  examples: |
+    - what do I do after joining
+    - explain the first week steps
+    - onboarding ka process kya hai
+- intent: mentor_assignment
+  examples: |
+    - who has been assigned as my mentor
+    - I have no mentor yet
+    - mentor kab assign hoga
+- intent: tech_issue
+  examples: |
+    - the portal keeps crashing
+    - I cannot upload, it shows an error
+    - portal login fail ho raha hai
+- intent: submission_format
+  examples: |
+    - which file format is accepted
+    - do you want a zip or a pdf
+    - file ka naam kaise rakhna hai
+- intent: late_submission
+  examples: |
+    - what if I cannot submit on time
+    - is there a penalty for submitting late
+    - deadline miss ho jaye to kya hoga
+- intent: plagiarism_policy
+  examples: |
+    - what are the rules on copied work
+    - can I use an AI tool for my task
+    - copy karne par kya hota hai
+- intent: contact_human
+  examples: |
+    - please connect me with a person
+    - I need the support ticket link
+    - insaan se baat karwao
+- intent: cancel
+  examples: |
+    - actually, cancel that
+    - please stop this guide
+    - never mind, abort
+    - chhoro ye guide
+- intent: inform_task
+  examples: |
+    - week [2](week) [data exploration](task_name) as a [zip](deliverable_type)
+    - it is week [6](week) [final project](task_name) with a [url](deliverable_type)
+    - task is the [week 1](task_name) [orientation](task_name) for week [1](week)
+- intent: inform_deliverable
+  examples: |
+    - it is a [zip](deliverable_type)
+    - a [pdf](deliverable_type) file
+    - the deployment [url](deliverable_type)
+- intent: inform_certificate
+  examples: |
+    - the [completion certificate](certificate_type)
+    - an [experience letter](certificate_type)
+    - [completion](certificate_type) please

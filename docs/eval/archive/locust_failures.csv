@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /api/chat,CatchResponseError('HTTP 429'),32,2026-11-21T10:42:48Z,2026-11-21T10:42:59Z

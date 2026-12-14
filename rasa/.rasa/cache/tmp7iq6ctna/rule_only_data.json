@@ -1,0 +1,7 @@
+{
+  "rule_only_slots": [],
+  "rule_only_loops": [
+    "task_submission_form",
+    "certificate_query_form"
+  ]
+}

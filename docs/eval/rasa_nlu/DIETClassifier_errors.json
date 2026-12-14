@@ -1,0 +1,76 @@
+[
+  {
+    "text": "task is the week 1 orientation for week 1",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "week 1",
+        "entity": "task_name"
+      },
+      {
+        "start": 19,
+        "end": 30,
+        "value": "orientation",
+        "entity": "task_name"
+      },
+      {
+        "start": 40,
+        "end": 41,
+        "value": "1",
+        "entity": "week"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "task_name",
+        "start": 12,
+        "end": 16,
+        "confidence_entity": 0.9801687002182007,
+        "value": "week",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "week",
+        "start": 17,
+        "end": 18,
+        "confidence_entity": 0.6370953917503357,
+        "value": "1",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "task_name",
+        "start": 19,
+        "end": 30,
+        "confidence_entity": 0.7419980764389038,
+        "value": "orientation",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "task_name",
+        "start": 35,
+        "end": 39,
+        "confidence_entity": 0.5903921127319336,
+        "value": "week",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "week",
+        "start": 40,
+        "end": 41,
+        "confidence_entity": 0.9460474848747253,
+        "value": "1",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

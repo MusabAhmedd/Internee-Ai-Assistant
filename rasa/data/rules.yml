@@ -1,0 +1,253 @@
+version: "3.1"
+
+rules:
+# --- small talk ---------------------------------------------------------
+- rule: greet the intern
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: accept thanks
+  steps:
+    - intent: thank_you
+    - action: utter_thanks
+
+- rule: answer the bot challenge
+  steps:
+    - intent: bot_challenge
+    - action: utter_bot_challenge
+
+# --- FAQ intents are answered from the knowledge base with citations ----
+# The custom action calls the gateway /internal/rag so that Rasa, the widget and
+# the API all answer from the same grounded source (no duplicated policy text).
+
+- rule: answer task_submission from the knowledge base
+  steps:
+    - intent: task_submission
+    - action: action_rag_lookup
+
+- rule: answer task_deadline from the knowledge base
+  steps:
+    - intent: task_deadline
+    - action: action_rag_lookup
+
+- rule: answer task_guidelines from the knowledge base
+  steps:
+    - intent: task_guidelines
+    - action: action_rag_lookup
+
+- rule: answer certificate_request from the knowledge base
+  steps:
+    - intent: certificate_request
+    - action: action_rag_lookup
+
+- rule: answer certificate_delay from the knowledge base
+  steps:
+    - intent: certificate_delay
+    - action: action_rag_lookup
+
+- rule: answer stipend_policy from the knowledge base
+  steps:
+    - intent: stipend_policy
+    - action: action_rag_lookup
+
+- rule: answer stipend_payment_status from the knowledge base
+  steps:
+    - intent: stipend_payment_status
+    - action: action_rag_lookup
+
+- rule: answer attendance_policy from the knowledge base
+  steps:
+    - intent: attendance_policy
+    - action: action_rag_lookup
+
+- rule: answer leave_request from the knowledge base
+  steps:
+    - intent: leave_request
+    - action: action_rag_lookup
+
+- rule: answer working_hours from the knowledge base
+  steps:
+    - intent: working_hours
+    - action: action_rag_lookup
+
+- rule: answer communication_channels from the knowledge base
+  steps:
+    - intent: communication_channels
+    - action: action_rag_lookup
+
+- rule: answer tool_access from the knowledge base
+  steps:
+    - intent: tool_access
+    - action: action_rag_lookup
+
+- rule: answer grading_criteria from the knowledge base
+  steps:
+    - intent: grading_criteria
+    - action: action_rag_lookup
+
+- rule: answer project_feedback from the knowledge base
+  steps:
+    - intent: project_feedback
+    - action: action_rag_lookup
+
+- rule: answer internship_duration from the knowledge base
+  condition:
+    # During the certificate form a duration is a slot answer, not a new FAQ.
+    - active_loop: null
+  steps:
+    - intent: internship_duration
+    - action: action_rag_lookup
+
+- rule: answer onboarding_process from the knowledge base
+  steps:
+    - intent: onboarding_process
+    - action: action_rag_lookup
+
+- rule: answer mentor_assignment from the knowledge base
+  steps:
+    - intent: mentor_assignment
+    - action: action_rag_lookup
+
+- rule: answer tech_issue from the knowledge base
+  steps:
+    - intent: tech_issue
+    - action: action_rag_lookup
+
+- rule: answer submission_format from the knowledge base
+  steps:
+    - intent: submission_format
+    - action: action_rag_lookup
+
+- rule: answer late_submission from the knowledge base
+  steps:
+    - intent: late_submission
+    - action: action_rag_lookup
+
+- rule: answer plagiarism_policy from the knowledge base
+  steps:
+    - intent: plagiarism_policy
+    - action: action_rag_lookup
+
+# --- escalation and the two-stage fallback ------------------------------
+- rule: hand over to a human when asked
+  steps:
+    - intent: contact_human
+    - action: action_escalate
+
+# Stage 2 of the fallback: after rephrasing, escalate instead of looping.
+# Stage 1 lives in the NLU pipeline (FallbackClassifier, threshold 0.6); the gateway
+# applies its own 0.8 confidence gate for curated FAQ answers.
+- rule: ask to rephrase or escalate on low confidence
+  steps:
+    - intent: nlu_fallback
+    - action: action_handle_fallback
+
+# --- slot-fill intents take precedence over generic FAQ rules -------------
+# Without these, a FAQ rule (for example submission_format) can preempt the
+# active form when the intern types a short answer such as "zip". The slot
+# mapping already guards knowledge intents via not_intent, so this only covers
+# answers the intern actually intends as slot values.
+- rule: fill the task form from an inform_task answer
+  condition:
+    - active_loop: task_submission_form
+  steps:
+    - intent: inform_task
+    - action: task_submission_form
+
+- rule: fill the task form from an inform_deliverable answer
+  condition:
+    - active_loop: task_submission_form
+  steps:
+    - intent: inform_deliverable
+    - action: task_submission_form
+
+- rule: fill the certificate form from an inform_certificate answer
+  condition:
+    - active_loop: certificate_query_form
+  steps:
+    - intent: inform_certificate
+    - action: certificate_query_form
+
+- rule: treat a duration as the certificate period
+  condition:
+    - active_loop: certificate_query_form
+  steps:
+    - intent: internship_duration
+    - action: certificate_query_form
+
+# --- task submission guidance form --------------------------------------
+- rule: start the task submission guide
+  steps:
+    - intent: task_submission_guide
+    - action: task_submission_form
+    - active_loop: task_submission_form
+
+- rule: submit the task submission guide
+  condition:
+    - active_loop: task_submission_form
+  steps:
+    - action: task_submission_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_task_guidance_summary
+
+- rule: stop the guide when the intern asks for a human
+  condition:
+    - active_loop: task_submission_form
+  steps:
+    - intent: contact_human
+    - action: action_deactivate_loop
+    - active_loop: null
+    - action: action_escalate
+
+# --- certificate query form ---------------------------------------------
+- rule: start the certificate query
+  steps:
+    - intent: certificate_query
+    - action: certificate_query_form
+    - active_loop: certificate_query_form
+
+- rule: submit the certificate query
+  condition:
+    - active_loop: certificate_query_form
+  steps:
+    - action: certificate_query_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_slot: null
+    - action: action_certificate_status_summary
+
+- rule: stop the certificate query when the intern asks for a human
+  condition:
+    - active_loop: certificate_query_form
+  steps:
+    - intent: contact_human
+    - action: action_deactivate_loop
+    - active_loop: null
+    - action: action_escalate
+
+# --- cancellation --------------------------------------------------------
+- rule: cancel the task submission guide
+  condition:
+    - active_loop: task_submission_form
+  steps:
+    - intent: cancel
+    - action: action_deactivate_loop
+    - active_loop: null
+    - action: utter_form_cancelled
+
+- rule: cancel the certificate query
+  condition:
+    - active_loop: certificate_query_form
+  steps:
+    - intent: cancel
+    - action: action_deactivate_loop
+    - active_loop: null
+    - action: utter_form_cancelled

@@ -1,0 +1,680 @@
+version: '3.1'
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - salam
+    - assalam o alaikum
+    - good morning
+    - good afternoon
+    - hey there
+    - hello assistant
+    - is anyone there
+    - hi bot
+    - hey, quick question
+    - aoa
+    - start
+    - hello, I need help with my internship
+    - hi, I am a new intern
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - talk later
+    - thanks, bye
+    - that's all
+    - I am done for now
+    - ok bye
+    - khuda hafiz
+    - allah hafiz
+    - closing this
+    - no more questions
+    - I will come back later
+    - fine, thank you, bye
+    - end chat
+    - stop
+- intent: thank_you
+  examples: |
+    - thanks
+    - thank you
+    - thankyou
+    - shukriya
+    - thanks a lot
+    - that helped
+    - great, thanks
+    - appreciate it
+    - thank you so much
+    - bohat shukriya
+    - perfect, thanks
+    - nice, thank you
+    - got it, thanks
+    - very helpful
+    - thanks for the info
+    - this was useful
+- intent: bot_challenge
+  examples: |
+    - are you a bot
+    - are you human
+    - am I talking to a robot
+    - is this a real person
+    - what are you
+    - are you an AI
+    - who am I talking to
+    - is this automated
+    - do you use AI
+    - are you the support team
+    - are you a real intern advisor
+    - aap insaan hain
+    - is this a chatbot
+    - can you think
+    - are you chatgpt
+    - who built you
+        - am I chatting with a machine
+        - is this an automated assistant
+        - you are not a person, right
+        - is this a real human or a bot
+        - are you a computer program
+        - who is answering me
+- intent: task_submission
+  examples: |
+    - where do I submit my task
+    - how do I upload the deliverable
+    - where should I send the assignment
+    - which page do I use to submit
+    - task jama kahan karni hai
+    - I want to upload my week task
+    - submission link is not visible
+    - do I email my task
+    - can I send my task on whatsapp
+    - how to turn in the assignment
+    - where is the upload button
+    - task submit karne ka tareeqa kya hai
+    - my upload keeps failing
+    - should I send files to the mentor
+    - how do I resubmit a task
+    - where do deliverables go
+- intent: task_deadline
+  examples: |
+    - when is the deadline
+    - what is the due date for this week
+    - task ki last date kya hai
+    - when do I have to submit
+    - deadline for week [2](week)
+    - what time is the submission cut off
+    - is the deadline sunday
+    - how many days do I have for the task
+    - weekly task deadline
+    - when does the next task open
+    - deadline kab hai
+    - submission last date for week [3](week)
+    - what is the closing time for uploads
+    - are deadlines the same every week
+    - deadline for the orientation task
+    - when is submit time
+    - dedline kab hai
+    - dedline for week [2](week)
+    - task dedline kya hai
+    - week 2 dedline kya hai
+    - deadline kya hai week 2 ke liye
+    - dedline kya hai week 2 ke liye
+    - task ki deadline kya hai
+    - deadline week 2
+    - week ki last date kya hai
+    - submission kab tak hai
+    - what is the deadline for week 2
+    - week 2 task deadline
+    - deadline for week 2 task
+    - week 2 deadline
+    - task deadline week 2
+    - what is week 2 deadline
+    - when is week 2 task deadline
+    - weekly task dedline
+- intent: task_guidelines
+  examples: |
+    - what is the task for this week
+    - explain the week task guidelines
+    - what do I need to deliver
+    - task brief is confusing
+    - what does the week [4](week) task require
+    - which deliverables are required
+    - guidelines for the final project
+    - what is expected in week [5](week)
+    - task ka requirement kya hai
+    - tell me the task instructions
+    - what is the orientation task
+    - how do I start the weekly task
+    - task details please
+    - what is included in the report
+    - what are the task requirements for week [1](week)
+    - explain the deliverable expectations
+        - what should the deliverable contain
+        - describe the task requirements
+        - what does this week task involve
+        - task ki requirements batao
+        - what exactly am I supposed to build
+        - details of the weekly assignment
+    - task kya hai week [5](week) ke liye
+    - week [5](week) ka task kya hai
+    - task guidelines kya hai
+- intent: task_submission_guide
+  examples: |
+    - guide me through submitting a task
+    - help me submit my task step by step
+    - walk me through the submission process
+    - I am stuck submitting my assignment
+    - task submit karne mein madad chahiye
+    - show me the submission steps
+    - teach me how to submit the week task
+    - start the submission guide
+    - I want step by step help for submission
+    - submission walkthrough please
+    - help me with my task upload process
+    - guide me for the deliverable submission
+    - I need help completing task submission
+    - begin task submission walkthrough
+    - can you guide my task submission
+    - step by step task submission
+    - I want to submit my task
+    - I would like to submit my task
+    - I want to submit the task
+    - submit my task
+    - help me submit my task
+    - start my task submission
+    - task submit karni hai
+    - mujhe task submit karna hai
+    - guide me to submit the assignment
+- intent: certificate_request
+  examples: |
+    - how do I get my certificate
+    - when will I receive the completion certificate
+    - certificate kab milega
+    - I need the internship certificate
+    - what is required for the certificate
+    - certificate eligibility criteria
+    - mujhe certificate chahiye
+    - how to download my certificate
+    - can I get a completion letter
+    - certificate ke liye kya chahiye
+    - do I get a certificate after 6 weeks
+    - certificate issuance process
+    - internship certificate requirements
+    - I finished all tasks, where is my certificate
+    - certificate request process
+    - when is the certificate issued
+        - how can I obtain my completion certificate
+        - what do I need for the internship certificate
+        - certificate milne ke liye kya karna hai
+        - what makes me eligible for the certificate
+        - where do I download the certificate
+        - process for issuing the certificate
+        - tell me about the certificate process
+    - certificate kab mila ga
+    - certificate kab milega mujhe
+    - mujhe certificate kab milega
+    - certificate kaise milega
+    - certificate milne mein kitna time lagega
+    - certificate kaise milega mujhe
+- intent: certificate_query
+  examples: |
+    - check my certificate status
+    - is my certificate ready
+    - track my certificate request
+    - certificate status check karna hai
+    - has my certificate been issued
+    - where can I see my certificate status
+    - my certificate is pending, what now
+    - status of my completion certificate
+    - certificate approve hua ya nahi
+    - check certificate progress
+    - I want to ask about my certificate
+    - certificate ka status batao
+    - I want information about my certificate
+    - I want to know about my certificate
+    - certificate ke bare mein jaanna hai
+    - I need certificate information
+    - certificate info
+    - I want details about my certificate
+    - share certificate information
+    - I have a question about my certificate
+    - my certificate query
+    - I want to inquire about my certificate
+    - need help with my certificate
+    - certificate information please
+    - is my certificate under process
+    - certificate query
+    - tell me about my certificate application
+    - certificate ke bare mein poochna hai
+- intent: certificate_delay
+  examples: |
+    - my certificate has not arrived
+    - I am waiting for my certificate for weeks
+    - certificate delay ho gaya hai
+    - certificate still not received
+    - it has been 3 weeks and no certificate
+    - certificate is late
+    - why is my certificate delayed
+    - I have not got the certificate yet
+    - certificate kab tak aayega
+    - no certificate after approval
+    - certificate missing from portal
+    - my certificate is overdue
+    - delay in certificate issuance
+    - certificate nahi mila abhi tak
+    - still waiting for certificate
+    - certificate taking too long
+- intent: stipend_policy
+  examples: |
+    - what is the stipend policy
+    - how much stipend do I get
+    - stipend kitna milega
+    - is this internship paid
+    - do interns get a stipend
+    - salary policy for interns
+    - tankhwah kitni hai
+    - payment policy
+    - will I be paid monthly
+    - stipend structure
+    - paise milte hain internship mein
+    - is there any compensation
+    - internship allowance policy
+    - how is stipend decided
+    - stipend ka kya rule hai
+    - do I get paid for the internship
+        - tell me about the stipend rules
+        - does this internship pay anything
+        - what compensation do interns receive
+        - is the internship unpaid or paid
+        - stipend ka koi rule hai
+        - how is the stipend handled
+- intent: stipend_payment_status
+  examples: |
+    - when will I be paid
+    - my stipend payment is pending
+    - payment status check karna hai
+    - I did not receive my payment
+    - stipend kab aayega
+    - has my stipend been released
+    - payment not credited
+    - salary kab milegi
+    - stipend transfer status
+    - why is my payment late
+    - payout pending
+    - paise nahi aaye abhi tak
+    - check my stipend payment
+    - payment cycle for interns
+    - my stipend is missing
+    - when is the next payout
+        - where is my stipend payment
+        - is my payment released yet
+        - payment abhi tak nahi aaya
+        - stipend transfer not received
+        - when does the payout happen
+        - track my payment
+- intent: attendance_policy
+  examples: |
+    - what is the attendance policy
+    - how much attendance do I need
+    - attendance percentage requirement
+    - hazri kitni zaroori hai
+    - do I have to attend every session
+    - what happens if attendance is low
+    - minimum attendance for certificate
+    - how is attendance recorded
+    - check in form requirement
+    - attendance ka rule kya hai
+    - if I miss a sync session
+    - attendance for the internship
+    - is attendance mandatory
+    - weekly check in form
+    - 80 percent attendance needed
+    - attendance criteria
+- intent: leave_request
+  examples: |
+    - how do I request leave
+    - I need a day off
+    - chutti kaise lein
+    - leave application process
+    - can I take leave for exams
+    - leave request for 2 days
+    - chutti chahiye
+    - how many leaves can I take
+    - apply for leave on the portal
+    - leave policy for interns
+    - I am sick, how do I inform
+    - medical leave process
+    - chutti ki ijazat chahiye
+    - request an off day
+    - how to inform about absence
+    - leave for a family event
+- intent: working_hours
+  examples: |
+    - what are the working hours
+    - how many hours per week
+    - kitne ghante kaam karna hai
+    - is the internship full time
+    - do I need to be online at a fixed time
+    - flexible hours
+    - work timing
+    - how many hours commitment
+    - part time internship hours
+    - timing kya hai
+    - is there a fixed shift
+    - weekly hour requirement
+    - can I work at night
+    - working hours for interns
+    - how many hours should I give daily
+    - what is the expected time commitment
+- intent: communication_channels
+  examples: |
+    - which channel should I use to ask questions
+    - where do I contact my mentor
+    - is there a slack channel
+    - communication channel for interns
+    - mentor se kaise baat karein
+    - where are announcements posted
+    - do we have a whatsapp group
+    - how do I reach the team
+    - official communication channel
+    - where do I get updates
+    - baat karne ka tareeqa kya hai
+    - is email the right way to ask
+    - where is the weekly announcement
+    - how to contact mentor
+    - which platform do interns use
+    - where can I ask questions
+- intent: tool_access
+  examples: |
+    - how do I get tool access
+    - I need repository access
+    - my github access is missing
+    - how to request cloud access
+    - tool access kaise milega
+    - I cannot open the design tool
+    - access request to the sandbox
+    - I need permissions for the repo
+    - software access for the task
+    - account access not working
+    - how do I get the dataset access
+    - tooling access request
+    - I don't have access to the repository
+    - request access for tools
+    - access to the required tool
+    - tool access pending
+- intent: grading_criteria
+  examples: |
+    - how are tasks graded
+    - what is the grading rubric
+    - marks kaise milte hain
+    - how many marks for the final project
+    - grading criteria for interns
+    - what is the weight of timeliness
+    - how is my score calculated
+    - do you grade documentation
+    - marks distribution
+    - grading breakdown
+    - nambar kaise milte hain
+    - what counts in the final grade
+    - is the orientation task graded
+    - how much is quality worth
+    - rubric weights
+    - how do mentors grade
+        - what is the marking scheme
+        - marks kaise calculate hote hain
+        - how much do documentation marks carry
+        - grading weight for each component
+        - how is the final score computed
+        - what is graded in a task
+- intent: project_feedback
+  examples: |
+    - when will I get feedback
+    - mentor has not reviewed my task
+    - review kab milega
+    - I want feedback on my submission
+    - feedback on the week task
+    - when does the mentor comment
+    - my task is still pending review
+    - how do I get remarks
+    - feedback timeline
+    - comments on my deliverable
+    - review status of my task
+    - mentor feedback kab tak
+    - I need comments on my project
+    - where can I see feedback
+    - is my task reviewed yet
+    - feedback after submission
+- intent: internship_duration
+  examples: |
+    - how long is the internship
+    - internship kitne weeks ka hai
+    - duration of the program
+    - can I extend the internship
+    - is it 6 weeks
+    - how many weeks total
+    - extension policy for internship
+    - can I finish early
+    - internship length
+    - kitna lamba hai internship
+    - is the internship 2 months
+    - extension request process
+    - how many weeks do I have
+    - program duration details
+    - can the internship be shortened
+    - total duration of internship
+        - how many weeks does the internship last
+        - how many weeks total is the program
+        - internship kitne time ki hai
+        - can the internship be extended
+        - what is the total length of the program
+        - is a 2 week extension possible
+- intent: onboarding_process
+  examples: |
+    - what is the onboarding process
+    - how do I start after joining
+    - first day kya karna hai
+    - onboarding steps
+    - I just joined, what next
+    - portal invitation not received
+    - joining formalities
+    - how to begin the internship
+    - orientation details
+    - shuru kaise karein
+    - what happens in week 1
+    - new intern checklist
+    - setup steps for a new intern
+    - how do I get started
+    - onboarding checklist
+    - after joining what should I do
+- intent: mentor_assignment
+  examples: |
+    - when is my mentor assigned
+    - who is my mentor
+    - mentor kab milega
+    - I do not know my mentor
+    - how do I find my mentor name
+    - mentor assignment process
+    - my mentor has not contacted me
+    - who will guide me
+    - mentor allotment
+    - guide kaun hoga
+    - mentor pair kiya gaya hai
+    - how to change my mentor
+    - mentor sync slot
+    - who reviews my work
+    - mentor details
+    - assign a mentor to me
+- intent: tech_issue
+  examples: |
+    - the portal is not working
+    - I cannot log in
+    - submission keeps failing
+    - portal error aa raha hai
+    - upload button does not work
+    - page not loading
+    - I got an error while submitting
+    - login issue with the portal
+    - site is down
+    - website crash ho rahi hai
+    - file upload stuck at 100 percent
+    - password reset not working
+    - cannot open the task page
+    - technical problem with the portal
+    - browser shows an error
+    - submission form is broken
+        - which portal page is broken
+        - the task page gives an error
+        - portal login fail ho raha hai
+        - upload stuck and not completing
+        - site not responding today
+        - cannot access the internship portal
+- intent: submission_format
+  examples: |
+    - what format should I submit in
+    - should the report be pdf
+    - file naming convention
+    - can I submit a zip
+    - format kya rakhna hai
+    - do I need a pdf or docx
+    - accepted file types
+    - how should I name my file
+    - is a link allowed
+    - deliverable format requirement
+    - pdf chahiye ya word
+    - what file do I upload
+    - submission file type
+    - naming rule for files
+    - can I upload multiple files
+    - format for the final project
+- intent: late_submission
+  examples: |
+    - what happens if I submit late
+    - can I submit after the deadline
+    - late submission penalty
+    - der se submit karne par kya hoga
+    - I missed the deadline
+    - is late submission allowed
+    - penalty for late upload
+    - I submitted 2 hours late
+    - deadline miss ho gayi
+    - late task acceptance
+    - what if the portal fails at the deadline
+    - still upload after sunday
+    - late submissions policy
+    - marks cut for late submission
+    - submission after cutoff
+    - can I get grace time
+        - is there a penalty for submitting late
+        - what if I submit a day late
+        - deadline miss ho jaye to kya hoga
+        - late upload accepted hai
+        - consequences of a late task
+        - submission after the cutoff time
+- intent: plagiarism_policy
+  examples: |
+    - what is the plagiarism policy
+    - can I use AI to write my task
+    - copy paste allowed hai
+    - what happens if work is copied
+    - plagiarism rules
+    - is copying from a friend allowed
+    - cheating policy
+    - copying ka result kya hai
+    - can I reuse an old project
+    - rules about copied code
+    - duplicate submission policy
+    - is using chatgpt plagiarism
+    - first plagiarism offence
+    - consequences of plagiarism
+    - copy code from github allowed
+    - originality requirement
+- intent: contact_human
+  examples: |
+    - I want to talk to a human
+    - connect me to support
+    - kisi insaan se baat karni hai
+    - give me the support contact
+    - I need a real person
+    - escalate this to the team
+    - support ticket kaise raise karein
+    - who can I contact for help
+    - this is urgent, need a person
+    - agent se baat karo
+    - raise a support ticket for me
+    - human support please
+    - I am not satisfied, connect me
+    - contact number of support
+    - support email address
+    - talk to the coordinator
+- intent: cancel
+  examples: |
+    - cancel
+    - cancel this
+    - never mind
+    - nevermind
+    - stop the guide
+    - cancel the form
+    - abort this
+    - leave it
+    - don't continue
+    - do not continue
+    - cancel that
+    - rehne do
+    - chhoro
+    - cancel this guide please
+    - I changed my mind, cancel
+- intent: inform_task
+  examples: |
+    - I am submitting week [3](week) [feature build](task_name) as a [zip](deliverable_type)
+    - my task is [week 5 testing](task_name) for week [5](week)
+    - it is the week [2](week) [data exploration](task_name) task as a [pdf](deliverable_type)
+    - task name is [final project](task_name), week [6](week), deliverable is a [url](deliverable_type)
+    - week [1](week) [orientation task](task_name) as [pdf](deliverable_type)
+    - I want to submit the [week 4 AI integration](task_name) task for week [4](week)
+    - deliverable type is [zip](deliverable_type) for week [2](week)
+    - the task is [week 3 feature build](task_name) and it is week [3](week)
+    - submitting [week 2](task_name) as [pdf](deliverable_type)
+    - week [6](week) final project as a [pull request](deliverable_type)
+    - it is week [4](week) and I am submitting a [public url](deliverable_type)
+    - task [orientation](task_name) week [1](week) as [pdf](deliverable_type)
+    - for week [5](week) I am submitting [testing and evaluation](task_name) as a [zip](deliverable_type)
+    - week number is [2](week), task is [data exploration](task_name)
+    - the deliverable is a [zip](deliverable_type) and the week is [3](week)
+    - week [6](week) [final project](task_name) submitted as [url](deliverable_type)
+- intent: inform_deliverable
+  examples: |
+    - I am submitting a [pdf](deliverable_type)
+    - it is a [zip](deliverable_type) archive
+    - the deliverable is a [public url](deliverable_type)
+    - I will submit a [pull request](deliverable_type) link
+    - format is [pdf](deliverable_type)
+    - just a [zip](deliverable_type) file
+    - I am uploading a [url](deliverable_type)
+    - the deliverable type is [video link](deliverable_type)
+    - it is a [docx](deliverable_type)
+    - a [pdf](deliverable_type) document
+    - the file type is [zip](deliverable_type)
+    - deliverable is the deployment [url](deliverable_type)
+    - I am sending a [pull request](deliverable_type)
+    - it will be a [pdf](deliverable_type) report
+    - a [zip](deliverable_type) of the code
+    - the submission is a [video link](deliverable_type)
+- intent: inform_certificate
+  examples: |
+    - the [completion certificate](certificate_type)
+    - I need an [experience letter](certificate_type)
+    - completion one please, [completion certificate](certificate_type)
+    - I want the [experience letter](certificate_type) for my university
+    - the [completion certificate](certificate_type) is what I need
+    - certificate type is [completion](certificate_type)
+    - just the [experience letter](certificate_type)
+    - I need the internship [completion certificate](certificate_type)
+    - an [experience letter](certificate_type) from Internee.pk
+    - completion [completion certificate](certificate_type)
+    - my university asks for an [experience letter](certificate_type)
+    - I need both, but first the [completion certificate](certificate_type)
+    - the [experience letter](certificate_type) please
+    - certificate is [completion](certificate_type)
+    - issuing the [completion certificate](certificate_type)
+    - an [experience letter](certificate_type) will do

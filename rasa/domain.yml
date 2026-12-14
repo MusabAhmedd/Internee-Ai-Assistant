@@ -1,0 +1,371 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank_you
+  - bot_challenge
+  - task_submission
+  - task_deadline
+  - task_guidelines
+  - task_submission_guide
+  - certificate_request
+  - certificate_query
+  - certificate_delay
+  - stipend_policy
+  - stipend_payment_status
+  - attendance_policy
+  - leave_request
+  - working_hours
+  - communication_channels
+  - tool_access
+  - grading_criteria
+  - project_feedback
+  - internship_duration
+  - onboarding_process
+  - mentor_assignment
+  - tech_issue
+  - submission_format
+  - late_submission
+  - plagiarism_policy
+  - contact_human
+  - cancel
+  - inform_task
+  - inform_deliverable
+  - inform_certificate
+  - nlu_fallback
+
+entities:
+  - task_name
+  - week
+  - deliverable_type
+  - certificate_type
+
+slots:
+  # Topic-switch guard: a knowledge/small-talk intent must never be swallowed as a
+  # form answer. When one of these intents appears mid-form, the slot mapping does
+  # not fire, the matching FAQ rule answers the question, and the form stays active
+  # so the intern can resume it on the next turn.
+  task_name:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: task_name
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: task_name
+      - type: from_text
+        not_intent:
+          - contact_human
+          - cancel
+          - greet
+          - goodbye
+          - thank_you
+          - bot_challenge
+          - task_deadline
+          - task_guidelines
+          - task_submission
+          - submission_format
+          - late_submission
+          - plagiarism_policy
+          - certificate_request
+          - certificate_delay
+          - stipend_policy
+          - stipend_payment_status
+          - attendance_policy
+          - leave_request
+          - working_hours
+          - communication_channels
+          - tool_access
+          - grading_criteria
+          - project_feedback
+          - internship_duration
+          - onboarding_process
+          - mentor_assignment
+          - tech_issue
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: task_name
+  week:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: week
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: week
+      - type: from_text
+        not_intent:
+          - contact_human
+          - cancel
+          - greet
+          - goodbye
+          - thank_you
+          - bot_challenge
+          - task_deadline
+          - task_guidelines
+          - task_submission
+          - submission_format
+          - late_submission
+          - plagiarism_policy
+          - certificate_request
+          - certificate_delay
+          - stipend_policy
+          - stipend_payment_status
+          - attendance_policy
+          - leave_request
+          - working_hours
+          - communication_channels
+          - tool_access
+          - grading_criteria
+          - project_feedback
+          - internship_duration
+          - onboarding_process
+          - mentor_assignment
+          - tech_issue
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: week
+  deliverable_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: deliverable_type
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: deliverable_type
+      - type: from_text
+        not_intent:
+          - contact_human
+          - cancel
+          - greet
+          - goodbye
+          - thank_you
+          - bot_challenge
+          - task_deadline
+          - task_guidelines
+          - task_submission
+          - submission_format
+          - late_submission
+          - plagiarism_policy
+          - certificate_request
+          - certificate_delay
+          - stipend_policy
+          - stipend_payment_status
+          - attendance_policy
+          - leave_request
+          - working_hours
+          - communication_channels
+          - tool_access
+          - grading_criteria
+          - project_feedback
+          - internship_duration
+          - onboarding_process
+          - mentor_assignment
+          - tech_issue
+        conditions:
+          - active_loop: task_submission_form
+            requested_slot: deliverable_type
+  certificate_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: certificate_type
+        conditions:
+          - active_loop: certificate_query_form
+            requested_slot: certificate_type
+      - type: from_text
+        not_intent:
+          - contact_human
+          - cancel
+          - greet
+          - goodbye
+          - thank_you
+          - bot_challenge
+          - task_deadline
+          - task_guidelines
+          - task_submission
+          - submission_format
+          - late_submission
+          - plagiarism_policy
+          - stipend_policy
+          - stipend_payment_status
+          - attendance_policy
+          - leave_request
+          - working_hours
+          - communication_channels
+          - tool_access
+          - grading_criteria
+          - project_feedback
+          - internship_duration
+          - onboarding_process
+          - mentor_assignment
+          - tech_issue
+        conditions:
+          - active_loop: certificate_query_form
+            requested_slot: certificate_type
+  completion_week:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: week
+        conditions:
+          - active_loop: certificate_query_form
+            requested_slot: completion_week
+      - type: from_text
+        not_intent:
+          - contact_human
+          - cancel
+          - greet
+          - goodbye
+          - thank_you
+          - bot_challenge
+          - task_deadline
+          - task_guidelines
+          - task_submission
+          - submission_format
+          - late_submission
+          - plagiarism_policy
+          - certificate_request
+          - certificate_delay
+          - stipend_policy
+          - stipend_payment_status
+          - attendance_policy
+          - leave_request
+          - working_hours
+          - communication_channels
+          - tool_access
+          - grading_criteria
+          - project_feedback
+          - onboarding_process
+          - mentor_assignment
+          - tech_issue
+        conditions:
+          - active_loop: certificate_query_form
+            requested_slot: completion_week
+  guidance:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  guidance_citations:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  fallback_count:
+    type: float
+    influence_conversation: true
+    initial_value: 0.0
+    mappings:
+      - type: custom
+  asked_human:
+    type: bool
+    influence_conversation: false
+    initial_value: false
+    mappings:
+      - type: custom
+
+forms:
+  task_submission_form:
+    # Week first (matches the documented flow), then the task name, then the format.
+    required_slots:
+      - week
+      - task_name
+      - deliverable_type
+  certificate_query_form:
+    required_slots:
+      - certificate_type
+      - completion_week
+
+actions:
+  - validate_task_submission_form
+  - validate_certificate_query_form
+  - action_task_guidance_summary
+  - action_certificate_status_summary
+  - action_handle_fallback
+  - action_escalate
+  - action_rag_lookup
+
+responses:
+  utter_greet:
+    - text: "Hello! I am the Internee.pk intern assistant. I can answer questions about tasks, deadlines, submissions, attendance, certificates and internship policy."
+      buttons:
+        - title: "Task deadlines"
+          payload: "/task_deadline"
+        - title: "Certificate process"
+          payload: "/certificate_request"
+        - title: "Submit a task"
+          payload: "/task_submission_guide"
+
+  utter_goodbye:
+    - text: "Goodbye, and good luck with your tasks. I am here 24/7 if you need me."
+
+  utter_thanks:
+    - text: "You're welcome! Anything else I can help with?"
+
+  utter_bot_challenge:
+    - text: "I am an AI assistant for Internee.pk intern queries. I answer from the intern knowledge base and escalate to human support when I am not sure."
+
+  utter_ask_rephrase:
+    - text: "I am not sure what you mean. Could you rephrase, or pick one of these topics?"
+      buttons:
+        - title: "Task deadlines"
+          payload: "/task_deadline"
+        - title: "Submission format"
+          payload: "/submission_format"
+        - title: "Certificate process"
+          payload: "/certificate_request"
+        - title: "Talk to a human"
+          payload: "/contact_human"
+
+  utter_escalate:
+    - text: "I will pass this to intern support. Please raise a support ticket from the portal with your intern ID, the week number and a screenshot if relevant. SAMPLE build: no support email or phone number is published in the placeholder knowledge base."
+
+  utter_form_cancelled:
+    - text: "No problem, I have cancelled that guide. Tell me what you would like help with instead."
+
+  utter_no_personal_records:
+    - text: "I do not have access to personal records such as your grades, attendance percentage, submissions or payment status. Those requests go to intern support so they can look up your record."
+
+  utter_ask_task_submission_form_task_name:
+    - text: "Which task are you submitting? For example: week 3 feature build."
+
+  utter_ask_task_submission_form_week:
+    - text: "Which week is the task for? Please say a week number from 1 to 6."
+
+  utter_ask_task_submission_form_deliverable_type:
+    - text: "What are you submitting: a PDF document, a ZIP archive, or a public URL?"
+      buttons:
+        - title: "PDF"
+          payload: "/inform_deliverable{\"deliverable_type\": \"pdf\"}"
+        - title: "ZIP"
+          payload: "/inform_deliverable{\"deliverable_type\": \"zip\"}"
+        - title: "URL"
+          payload: "/inform_deliverable{\"deliverable_type\": \"url\"}"
+
+  utter_ask_certificate_query_form_certificate_type:
+    - text: "Which document do you need: the completion certificate or an experience letter?"
+      buttons:
+        - title: "Completion certificate"
+          payload: "/inform_certificate{\"certificate_type\": \"completion\"}"
+        - title: "Experience letter"
+          payload: "/inform_certificate{\"certificate_type\": \"experience\"}"
+
+  utter_ask_certificate_query_form_completion_week:
+    - text: "Which week or internship period are you asking about? Please answer with a number from 1 to 6."
+
+  utter_certificate_missing_info:
+    - text: "I could not find that in the knowledge base, so I will not guess. Please contact intern support."
+
+  utter_default:
+    - text: "I could not follow that. Let me hand you to intern support: raise a support ticket from the portal and include your intern ID."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
